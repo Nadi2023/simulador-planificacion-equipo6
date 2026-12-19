@@ -28,8 +28,9 @@ add_library(planificador_core STATIC
     Core/scheduler.cpp
     Core/algorithms/fcfs.cpp
     Core/algorithms/sjf.cpp
-    # Core/algorithms/round_robin.cpp   (Estratega de Turnos)
-    # Core/algorithms/priority.cpp      (Estratega de Turnos)
+    Core/algorithms/round_robin.cpp     # Estratega de Turnos
+    Core/algorithms/priority.cpp        # Estratega de Turnos
+    Core/algorithms/srtf.cpp            # Estratega de Turnos (opcional)
     Core/metrics.cpp                    # Analista de Rendimiento
     Utils/file_handler.cpp              # Guardián de Pruebas y Archivos
     Utils/process_generator.cpp         # Guardián de Pruebas y Archivos
@@ -42,6 +43,14 @@ target_link_libraries(test_core PRIVATE planificador_core)
 
 enable_testing()
 add_test(NAME pruebas_motor COMMAND test_core)
+
+# --- Pruebas y demo de Round Robin, Prioridades y SRTF (Estratega) ---------
+add_executable(test_turnos tests/test_turnos.cpp)
+target_link_libraries(test_turnos PRIVATE planificador_core)
+add_test(NAME pruebas_turnos COMMAND test_turnos)
+
+add_executable(demo_turnos demo/demo_turnos.cpp)
+target_link_libraries(demo_turnos PRIVATE planificador_core)
 
 # --- Pruebas de archivos y generación de procesos (Guardián) ---------------
 add_executable(test_utils tests/test_utils.cpp)
@@ -58,3 +67,17 @@ add_test(NAME pruebas_metricas COMMAND test_metrics)
 # --- Demostración del hito H1 --------------------------------------------
 add_executable(demo_motor demo/demo_motor.cpp)
 target_link_libraries(demo_motor PRIVATE planificador_core)
+
+# --- Simulador completo (ejecutable de entrega) ----------------------------
+#  Se crea solo cuando existe main.cpp en la raíz (Diseñador de la Consola).
+#  Toma automáticamente todos los .cpp de UI/, así que agregar un archivo de
+#  interfaz no requiere tocar este bloque. Hasta entonces, la compilación sigue
+#  funcionando igual que antes.
+#  CONFIGURE_DEPENDS hace que CMake vuelva a revisar estas carpetas en cada
+#  compilación (F7), sin tener que reconfigurar a mano.
+file(GLOB SIMULADOR_MAIN CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
+file(GLOB UI_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/UI/*.cpp")
+if(SIMULADOR_MAIN)
+    add_executable(simulador ${SIMULADOR_MAIN} ${UI_SOURCES})
+    target_link_libraries(simulador PRIVATE planificador_core)
+endif()
