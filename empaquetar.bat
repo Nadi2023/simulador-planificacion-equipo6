@@ -10,8 +10,9 @@ rem  Pasos:
 rem    1. Compila todo con build.bat (motor, pruebas y simulador.exe).
 rem    2. Corre las 4 pruebas automaticas; si alguna falla, NO empaqueta.
 rem    3. Copia a dist\SimuladorPlanificacion_Equipo6\ el ejecutable, los
-rem       archivos de ejemplo de data\, el manual, las diapositivas y un
-rem       LEEME.txt con las instrucciones.
+rem       archivos de ejemplo de data\, el manual, las diapositivas, el
+rem       video (dist\video_equipo6.mp4), el codigo fuente (carpeta
+rem       codigo_fuente\) y un LEEME.txt con las instrucciones.
 rem    4. Comprime la carpeta en dist\SimuladorPlanificacion_Equipo6.zip.
 rem
 rem  Despues hay que probar el .zip en el equipo de la demostracion (FAQ 9):
@@ -60,6 +61,27 @@ for %%F in (docs\presentacion*.pdf docs\presentacion*.pptx) do (
 )
 if "%DIAPOSITIVAS%"=="0" echo [AVISO] Falta docs\presentacion*.pdf o .pptx: el paquete va sin diapositivas.
 
+rem Video de la presentacion y demostracion (MP4). Se busca en dist\ y, si no
+rem esta, en dist\video_escenas\ (donde queda tras el montaje).
+set VIDEO=
+if exist dist\video_equipo6.mp4 set VIDEO=dist\video_equipo6.mp4
+if not defined VIDEO if exist dist\video_escenas\video_equipo6.mp4 set VIDEO=dist\video_escenas\video_equipo6.mp4
+if defined VIDEO (
+    copy /y "%VIDEO%" "%DESTINO%\Video_presentacion_Equipo6.mp4" >nul || goto fallo_copia
+) else (
+    echo [AVISO] Falta dist\video_equipo6.mp4: el paquete va sin video.
+)
+
+rem Codigo fuente completo, para compilarlo con build.bat o con CMake.
+set FUENTE=%DESTINO%\codigo_fuente
+for %%D in (Core UI Utils tests demo data tools docs) do (
+    robocopy "%%D" "%FUENTE%\%%D" /e /njh /njs /nfl /ndl /np >nul
+    if errorlevel 8 goto fallo_copia
+)
+for %%F in (main.cpp CMakeLists.txt build.bat empaquetar.bat README.md .gitattributes .gitignore) do (
+    copy /y "%%F" "%FUENTE%\" >nul || goto fallo_copia
+)
+
 call :escribir_leeme "%DESTINO%\LEEME.txt"
 
 echo.
@@ -97,8 +119,10 @@ echo Formato de un archivo de procesos: un proceso por linea
 echo   ID  llegada  rafaga  prioridad      ejemplo:  P1  0  8  3
 echo   Las lineas que empiezan con # son comentarios.
 echo.
-echo Para compilar desde el codigo fuente, vea el README del repositorio:
-echo   build.bat en Windows, o CMake en Windows y macOS.
+echo Video_presentacion_Equipo6.mp4: presentacion y demostracion del simulador.
+echo.
+echo Para compilar desde el codigo fuente (carpeta codigo_fuente^), vea su
+echo README.md: build.bat en Windows, o CMake en Windows y macOS.
 echo.
 echo Mas ayuda en Manual_de_usuario.pdf (seccion 7: solucion de problemas^).
 ) > %1

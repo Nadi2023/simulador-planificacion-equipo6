@@ -51,7 +51,7 @@ simulador-planificacion-equipo6/
 | `Core/algorithms/round_robin`, `Core/algorithms/priority`, `Core/algorithms/srtf` | Samuel (Estratega) | Listo y probado |
 | `Core/metrics`, `docs/metricas.md` y `docs/validacion_metricas.xlsx` | Paola (Analista) | Listo y probado |
 | `main.cpp`, `UI/interface`, `UI/results_display` | Franco (Diseñador) | Listo y probado |
-| Manual de usuario, presentación y guion de la demo | José y Samuel | Listos: `docs/manual/manual_usuario.pdf` (8 páginas), `docs/presentacion_equipo6.pdf` (13 diapositivas) y `docs/guion_demo.md` |
+| Manual de usuario, presentación y video | José y Samuel | Listos: `docs/manual/manual_usuario.pdf` (8 páginas) y `docs/presentacion_equipo6.pdf` (13 diapositivas); el video va en el paquete de entrega |
 
 **Convenciones acordadas:** en Round Robin, si un proceso llega en el mismo instante en que otro agota su quantum, entra primero el que llega. En Prioridades, el número menor es la prioridad más alta, y hay versión con y sin desalojo. El mejor algoritmo es el de menor espera promedio; si empatan se mira el retorno, luego la respuesta y luego los cambios de contexto.
 
