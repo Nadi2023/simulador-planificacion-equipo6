@@ -2,6 +2,8 @@
 
 **Equipo 6 · Coordina: José Oropeza (Guardián, responsable de la Fase 5)** · Borrador 0.3 · 19/12/2026
 
+> **Si la entrega es un video grabado** (cada integrante pone su voz), usar `docs/guion_video.md`: mismas partes y cifras, organizadas en 14 escenas con el texto de cada voz.
+
 Demostración de la semana 14 ante el Prof. Gustavo Lara Jr. Participan los cinco integrantes. Debe mostrar el simulador funcionando, la comparación de resultados, las conclusiones y las lecciones aprendidas (enunciado 11.4).
 
 > **Notas del borrador.**

@@ -1,0 +1,192 @@
+# Guion del video de demostración
+
+**Equipo 6 · Coordina: José Oropeza** · Versión 1.0 · 20/12/2026
+
+El video muestra el simulador funcionando, grabado en la pantalla, y **cada integrante pone su voz** sobre las escenas que le tocan. No es una presentación con diapositivas: todo lo que se ve es el programa real. Duración prevista: **unos 12 minutos**.
+
+Todas las teclas y cifras de este guion se comprobaron el 20/12/2026 corriendo la secuencia completa en `simulador.exe` desde el paquete de entrega. Si se siguen las escenas **en orden y sin saltarse ninguna**, la pantalla muestra exactamente lo que dice cada texto.
+
+---
+
+## 1. Cómo se hace
+
+### 1.1 Reparto
+
+| Escena | Voz | Qué se ve | Duración aprox. |
+|---|---|---|---|
+| 1 | Samuel | Presentación y menú principal | 0:45 |
+| 2 | José | Formato del archivo y carga del Conjunto 1 | 0:50 |
+| 3 | José | Archivo con errores | 0:45 |
+| 4 | José | Procesos al azar con semilla | 0:40 |
+| 5 | Nadibeth | FCFS con el Conjunto 1 | 0:50 |
+| 6 | Nadibeth | SJF con el Conjunto 1 | 0:35 |
+| 7 | Nadibeth | CPU ociosa, empates y traza de estados (Conjunto 3) | 1:00 |
+| 8 | Samuel | Round Robin con quantum 2 y 4 | 1:10 |
+| 9 | Samuel | Prioridades con y sin desalojo, y SRTF (Conjunto 2) | 1:10 |
+| 10 | Paola | Comparación de las 8 variantes y conclusión automática | 1:20 |
+| 11 | Paola | Comparación de los 4 obligatorios y cómo se validó | 0:50 |
+| 12 | Franco | La interfaz no se cae: entradas inválidas | 1:00 |
+| 13 | Franco | Exportar a CSV y abrirlo en Excel | 0:35 |
+| 14 | José | Conclusiones y lecciones aprendidas | 0:50 |
+
+### 1.2 Grabar la pantalla (lo hace una sola persona, sugerido: Franco)
+
+1. Descomprimir `SimuladorPlanificacion_Equipo6.zip` y abrir `simulador.exe` con doble clic.
+2. Agrandar la fuente de la consola (Ctrl + rueda del mouse) y maximizar la ventana, para que se lea en el video.
+3. Grabar con **Win + Alt + R** (Xbox Game Bar, viene con Windows 11) o con OBS Studio. Game Bar graba solo la ventana activa, que es justo lo que se necesita.
+4. **Un clip por escena**, con nombre `escena01.mp4`, `escena02.mp4`, … Si una escena sale mal, se repite solo esa.
+5. Teclear **despacio** y esperar 2 o 3 segundos en cada resultado antes de pulsar Enter, para que la voz tenga tiempo.
+6. Entre escenas, **no cerrar el programa**: el estado (lista cargada, quantum) pasa de una escena a la siguiente. Si hay que reiniciarlo, las notas «Antes de grabar» de cada escena dicen cómo dejarlo listo.
+
+### 1.3 Grabar la voz (cada uno la suya)
+
+- Con la **Grabadora de sonidos** de Windows o la app de notas de voz del celular, en un lugar callado y con el micrófono a un palmo.
+- Leer el texto de su escena con calma y naturalidad; no hace falta que sea palabra por palabra.
+- Un archivo por escena: `escena05_nadibeth.m4a`, `escena06_nadibeth.m4a`, …
+- Dejar un segundo de silencio al principio y al final.
+- Mandar los audios al grupo; quien edita los pega sobre los clips.
+
+### 1.4 Montaje
+
+- Con **Clipchamp** (viene con Windows 11) o el editor que prefieran: poner los clips en orden y cada audio encima de su escena.
+- Si la voz dura más que el clip, congelar el último cuadro o ralentizar; si dura menos, recortar el clip.
+- Poner como texto en pantalla, al inicio de cada escena, el nombre de quien habla (por ejemplo «Nadibeth Buiz · Arquitecta de Planificación»).
+- Exportar en **1080p** y revisar que se lea el texto de la consola.
+
+---
+
+## 2. Escenas
+
+Notación: **`1` → `1`** quiere decir «escribir 1 y Enter, luego 1 y Enter». **Enter** solo es pulsar Enter sin escribir nada.
+
+### Escena 1 · Samuel · Presentación
+
+**Pantalla:** el simulador recién abierto, en el menú principal. No se teclea nada.
+
+**Voz:**
+> Somos el Equipo 6 de Sistemas Operativos: Nadibeth Buiz, Paola Zambrano, Franco Luca Medina, José Oropeza y yo, Samuel Parra. Un sistema operativo tiene que decidir en cada instante qué proceso usa la CPU, y cada política de planificación da tiempos distintos. Hicimos un simulador en C++17 que ejecuta FCFS, SJF, Round Robin, Prioridades y, como extra, SRTF; dibuja el diagrama de Gantt, calcula las métricas de rendimiento y recomienda el mejor algoritmo. Este es el Panel de Control: arriba se ve el estado actual y abajo las seis opciones.
+
+### Escena 2 · José · Formato del archivo y carga del Conjunto 1
+
+**Pantalla:**
+1. Mostrar unos segundos `data\conjunto1.txt` abierto en el Bloc de notas.
+2. En el simulador: **`1` → `1`**. Aparece «Cargados 4 proceso(s)» y la tabla del Conjunto 1.
+3. **Enter**.
+
+**Voz:**
+> Los procesos se escriben en un archivo de texto, uno por línea: el identificador, el tiempo de llegada, la ráfaga de CPU y, si se quiere, la prioridad. Las líneas que empiezan con numeral son comentarios. En Gestionar procesos cargamos el Conjunto 1 del enunciado: cuatro procesos, P1 a P4, con una ráfaga total de 26 unidades de tiempo.
+
+### Escena 3 · José · Archivo con errores
+
+**Pantalla:** **`4`**. Se ven las 7 líneas con error y la pregunta; responder **`S`** y luego **Enter**.
+
+**Voz:**
+> Ahora un archivo hecho a propósito con errores. El programa no se cierra: dice cuántas líneas fallaron y, para cada una, el número de línea y el motivo. Por ejemplo, una ráfaga con letras, una ráfaga de cero, una llegada negativa, un identificador repetido, datos que faltan o que sobran, y un decimal. Las tres líneas correctas se pueden cargar igual, y es el usuario quien decide.
+
+### Escena 4 · José · Procesos al azar
+
+**Pantalla:**
+1. **`9`**, luego **Enter** siete veces (se aceptan los rangos por defecto).
+2. **`S`** para que el primero llegue en t = 0, y semilla **`6`**. Aparece la lista P1 (0, 2, 3), P2 (4, 7, 4), P3 (4, 6, 1), P4 (8, 5, 3), P5 (8, 8, 1).
+3. **Enter**. Luego, para dejar listo lo que sigue: **`1`** → **Enter** → **`0`** (vuelve a cargar el Conjunto 1 y regresa al menú principal).
+
+**Voz:**
+> También se pueden generar procesos al azar, eligiendo la cantidad y los rangos de llegada, ráfaga y prioridad. Si se da una semilla, la lista se puede repetir: con la semilla 6 siempre salen estos mismos cinco procesos. Además se pueden agregar, editar y eliminar procesos a mano. Volvemos a cargar el Conjunto 1 para las simulaciones.
+
+### Escena 5 · Nadibeth · FCFS
+
+**Antes de grabar** (solo si se reinició el programa): `1` → `1` → Enter → `0`.
+
+**Pantalla:** **`2`** → **`1`**. Se ve el resultado de FCFS: Gantt, tabla por proceso y métricas. Esperar y luego **Enter**.
+
+**Voz:**
+> En Ejecutar un algoritmo elegimos FCFS: el primero en llegar es el primero en ser atendido. En el diagrama de Gantt, P1 usa la CPU de 0 a 8, P2 de 8 a 12, P3 de 12 a 21 y P4 de 21 a 26. Debajo está la tabla de cada proceso, con su retorno, espera y respuesta. El tiempo de retorno promedio es 15,25 y la espera promedio 8,75. P4 llegó en el instante 3 pero esperó 18 unidades detrás de procesos más largos: es el efecto convoy.
+
+### Escena 6 · Nadibeth · SJF
+
+**Pantalla:** **`2`**. Resultado de SJF. **Enter** y luego **`0`** (menú principal).
+
+**Voz:**
+> Con SJF, el trabajo más corto primero, cuando P1 termina ya llegaron los otros tres, y se elige la ráfaga más corta. El orden cambia a P1, P2, P4 y P3. La espera promedio baja de 8,75 a 7,75 y el retorno de 15,25 a 14,25, porque P4 ya no espera detrás de P3.
+
+### Escena 7 · Nadibeth · CPU ociosa, empates y traza
+
+**Pantalla:**
+1. **`1`** → **`3`** → **Enter** → **`0`** (carga el Conjunto 3).
+2. **`2`** → **`2`** (SJF). Mostrar el tramo **IDLE** de 6 a 9 y el uso de CPU **84,21 %**.
+3. **`T`**: se ve la traza de estados. **Enter** y luego **`0`**.
+
+**Voz:**
+> El Conjunto 3 lo armamos nosotros para probar los casos difíciles. En el instante 0 llegan P1 y P2 con la misma ráfaga: es un empate y gana P1, que está primero en el archivo. De 6 a 9 no hay ningún proceso listo, así que la CPU queda ociosa y el Gantt lo marca como IDLE. Por eso el uso de CPU es 84,21 %: 16 unidades ocupadas de 19. Con la tecla T se ve la traza de estados: cada proceso pasa de Nuevo a Listo, a Ejecutando y a Terminado, con el instante exacto de cada cambio.
+
+### Escena 8 · Samuel · Round Robin
+
+**Pantalla:**
+1. **`1`** → **`1`** → **Enter** → **`0`** (Conjunto 1).
+2. **`2`** → **`3`**, quantum **`2`**. Resultado: respuesta promedio **2,00**. **Enter**.
+3. **`3`**, quantum **`4`**. Resultado: retorno **18,25**, espera **11,75**, respuesta **4,50**. **Enter** y luego **`0`**.
+
+**Voz:**
+> Round Robin le da a cada proceso un quantum de CPU y lo manda al final de la cola. Con quantum 2 en el Conjunto 1, la respuesta promedio es de solo 2 unidades, pero hay 12 cambios de contexto. Con quantum 4 bajan a 7 cambios, a cambio de una respuesta de 4,50. Esa es la decisión de diseño de Round Robin: un quantum chico responde rápido pero cambia mucho de proceso. Acordamos una convención: si un proceso llega justo cuando otro agota su quantum, entra primero a la cola el que llega. El quantum que se elige queda guardado como valor por defecto.
+
+### Escena 9 · Samuel · Prioridades y SRTF
+
+**Pantalla:**
+1. **`1`** → **`2`** → **Enter** → **`0`** (Conjunto 2).
+2. **`2`** → **`4`** (Prioridades con desalojo). Espera **4,80**. **Enter**.
+3. **`5`** (sin desalojo). Espera **7,00**. **Enter**.
+4. **`6`** (SRTF). Espera **4,00**. **Enter** y luego **`0`**.
+
+**Voz:**
+> En Prioridades, el número menor es la prioridad más alta. Con desalojo, P2, de prioridad 1, le quita la CPU a P1 en el instante 2. En el instante 8 llega P5 con la misma prioridad que P1, y no lo desaloja: un empate nunca desaloja. La espera promedio es 4,80. Sin desalojo, P1 termina su ráfaga completa y la espera sube a 7,00. Y SRTF, la versión apropiativa de SJF que agregamos como extra, siempre ejecuta al proceso al que le queda menos: logra la menor espera de todas, 4,00.
+
+### Escena 10 · Paola · Comparación de las 8 variantes
+
+**Pantalla:** con el Conjunto 2 cargado, **`3`** → **`2`**. Recorrer despacio la tabla, los gráficos de barras y la conclusión. **Enter**.
+
+**Voz:**
+> Comparar algoritmos ejecuta todos sobre la misma lista. Esta es la comparación completa: FCFS, SJF, Round Robin con quantum 2, 4 y 6, Prioridades con y sin desalojo, y SRTF. La tabla los ordena de mejor a peor y marca al ganador con una estrella. Abajo están los gráficos de barras de espera, retorno, respuesta y cambios de contexto. La conclusión automática elige SRTF, con 4,00 de espera. El criterio es la menor espera promedio, que es lo que el planificador realmente controla. Si hay empate, decide el menor retorno, luego la menor respuesta y luego los menos cambios de contexto. Si empatan en todo, el programa lo dice.
+
+### Escena 11 · Paola · Los 4 obligatorios y la validación
+
+**Pantalla:** **`1`**. Se ve la tabla de los 4 obligatorios: gana **Prioridad (apropiativo)** con **4,80**; Round Robin aparece con q = 4 y espera **9,00**. **Enter** y luego **`0`**.
+
+**Voz:**
+> Si comparamos solo los cuatro algoritmos obligatorios, gana Prioridades con desalojo, con 4,80, seguido de SJF con 6,60. Round Robin usa el quantum que quedó configurado, 4, y aquí tiene la mayor espera, 9,00. Las métricas son las del enunciado: retorno es fin menos llegada, espera es retorno menos ráfaga, respuesta es la primera vez en la CPU menos la llegada, y uso de CPU es tiempo ocupado entre tiempo total. Todos estos resultados los validamos contra una hoja de Excel: coinciden las 21 corridas y los 105 procesos.
+
+### Escena 12 · Franco · Entradas inválidas
+
+**Pantalla:**
+1. En el menú principal escribir **`x`**: «Entrada inválida».
+2. **`4`** → **`1`**, quantum **`0`** (rechazado), **`abc`** (rechazado) y **`2`** (aceptado). **Enter** y **`0`**.
+3. **`1`** → **`6`**, ID **`P1`**, llegada `3`, ráfaga `2`, prioridad `1`: «Ya existe un proceso con el ID "P1"». **Enter**.
+4. **`5`**, ruta **`data/no_existe.txt`**: «No se pudo abrir el archivo». **Enter** y **`0`**.
+
+**Voz:**
+> Cuidamos que ningún dato mal escrito cierre el programa. Una letra en el menú se rechaza y se vuelve a preguntar. Un quantum de cero o con letras también se rechaza, con un mensaje que explica qué se espera. Si se agrega un proceso con un identificador que ya existe, el programa lo avisa y la lista no cambia. Y si la ruta de un archivo no existe, lo dice claramente. Toda la interfaz es de consola, en C++17 puro, sin bibliotecas externas: los colores, las tablas, el Gantt y las barras se dibujan con caracteres.
+
+### Escena 13 · Franco · Exportar a Excel
+
+**Pantalla:**
+1. **`5`**, archivo **`resultados_conjunto2.csv`**: «Guardado en…». **Enter**.
+2. Mostrar el archivo abierto en Excel (clip aparte): una fila por algoritmo con sus métricas.
+
+**Voz:**
+> Los resultados de la última simulación o comparación se pueden exportar. Si el nombre termina en punto txt se guarda un informe legible; si termina en punto csv, se abre directamente en Excel, con una fila por algoritmo, listo para hacer gráficos o comparar con otros cálculos.
+
+### Escena 14 · José · Conclusiones y lecciones aprendidas
+
+**Pantalla:** el menú principal (o, si se prefiere, un texto en pantalla con los tres puntos de las lecciones). Al final, **`0`** para salir.
+
+**Voz:**
+> Para cerrar: ningún algoritmo gana siempre, depende de los procesos. SJF y SRTF minimizan la espera, pero pueden postergar a los procesos largos. Round Robin da la mejor respuesta a cambio de más cambios de contexto, y Prioridades atiende primero lo urgente, con riesgo de inanición. Aprendimos tres cosas. Primero, a fijar las convenciones antes de programar, porque los empates y el quantum cambian los resultados. Segundo, a validar contra cálculos independientes: el Excel y más de mil comprobaciones automáticas nos encontraron un error de redondeo a tiempo. Y tercero, a trabajar con ramas y revisiones entre compañeros, lo que nos dejó avanzar en paralelo sin romper lo que ya funcionaba. Gracias.
+
+---
+
+## 3. Antes de entregar el video
+
+- [ ] Se escucha la voz de los cinco integrantes.
+- [ ] Se lee el texto de la consola en pantalla completa.
+- [ ] Las cifras que se dicen coinciden con las que se ven (si alguna escena se grabó fuera de orden, revisar las escenas 8 y 11: dependen del quantum).
+- [ ] Dura menos que el máximo que pida el profesor (⟦confirmar con el profesor⟧).
+- [ ] Copia del video en el Google Drive del equipo y en la memoria USB.
