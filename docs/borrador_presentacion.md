@@ -5,8 +5,9 @@
                        José Oropeza (Guardián - alineación final con guion_demo.md)
   Restricciones      : Máximo 15 diapositivas · Demo en vivo de 15 min (Enunciado §11.4)
   Total propuesto    : 13 diapositivas (alineado con docs/guion_demo.md)
-  Instrucciones      : Reemplazar las etiquetas ⟦CAPTURA ...⟧ y ⟦PENDIENTE: ...⟧
-                       antes de exportar a PowerPoint / Canva / Google Slides.
+  Versión final      : docs/presentacion/presentacion.html, impresa a
+                       docs/presentacion_equipo6.pdf con tools/generar_presentacion_pdf.py
+                       (20/12/2026). Este archivo queda como borrador de contenido.
 ========================================================================= -->
 
 # Borrador de Presentación (Diapositivas)
@@ -86,9 +87,9 @@
 
 ## Diapositiva 7 · Carga de Archivos, Generación y Métricas (José y Paola)
 - **Lectura segura (`Utils/file_handler.cpp`):** formato `ID llegada ráfaga [prioridad]`, comentarios `#`, tolerante a errores sin detener el programa (`ejemplo_con_errores.txt`: 7 errores reportados línea a línea, 3 válidos cargados).
-- **Generación (`Utils/process_generator.cpp`):** manual (con `suggestId`, edición y eliminación) y aleatoria con `<random>` y semilla reproducible (`test_utils`: **23 pruebas, 110/110**).
+- **Generación (`Utils/process_generator.cpp`):** manual (con `suggestId`, edición y eliminación) y aleatoria con `<random>` y semilla reproducible (`test_utils`: **26 pruebas, 159/159**).
 - **Métricas (`Core/metrics.cpp`, dos decimales):** Retorno, Espera, Respuesta, Promedios, Uso de CPU (desde $t = 0$) y Cambios de contexto.
-- **Conclusión automática:** `⟦PENDIENTE: criterio principal y desempate definido por Paola⟧` · Validado 100 % contra Excel.
+- **Conclusión automática:** gana el de menor **espera** promedio; si empatan, menor retorno, luego menor respuesta y luego menos cambios de contexto; si empatan en todo, se informa el empate (`chooseBestAlgorithm()` en `Core/metrics.cpp`) · Validado 100 % contra Excel.
 
 ---
 

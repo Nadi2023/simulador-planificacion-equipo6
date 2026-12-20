@@ -36,10 +36,10 @@ simulador-planificacion-equipo6/
 ├── demo/
 │   ├── demo_motor.cpp        Demo del hito H1: FCFS y SJF
 │   └── demo_turnos.cpp       Demo de Round Robin, Prioridades y SRTF
-├── docs/                     Formato de archivos, bitácora, manual, guion de la demo,
-│                             métricas (metricas.md), hoja validacion_metricas.xlsx,
-│                             borrador de la presentación y resultados esperados de RR y Prioridades
-└── tools/                    Scripts en Python: resultados esperados y prueba integrada del simulador
+├── docs/                     Formato de archivos, bitácora, manual (manual/, .md y .pdf), guion de la demo,
+│                             métricas (metricas.md), hoja validacion_metricas.xlsx, capturas/,
+│                             diapositivas (presentacion/ y presentacion_equipo6.pdf) y resultados esperados
+└── tools/                    Scripts en Python: resultados esperados, prueba integrada y generación de los PDF
 ```
 
 ### Estado de los módulos
@@ -51,7 +51,7 @@ simulador-planificacion-equipo6/
 | `Core/algorithms/round_robin`, `Core/algorithms/priority`, `Core/algorithms/srtf` | Samuel (Estratega) | Listo y probado |
 | `Core/metrics`, `docs/metricas.md` y `docs/validacion_metricas.xlsx` | Paola (Analista) | Listo y probado |
 | `main.cpp`, `UI/interface`, `UI/results_display` | Franco (Diseñador) | Listo y probado |
-| Manual de usuario, presentación y guion de la demo | José y Samuel | Borradores en `docs/`; faltan las capturas y los datos de la interfaz |
+| Manual de usuario, presentación y guion de la demo | José y Samuel | Listos: `docs/manual/manual_usuario.pdf` (8 páginas), `docs/presentacion_equipo6.pdf` (13 diapositivas) y `docs/guion_demo.md` |
 
 **Convenciones acordadas:** en Round Robin, si un proceso llega en el mismo instante en que otro agota su quantum, entra primero el que llega. En Prioridades, el número menor es la prioridad más alta, y hay versión con y sin desalojo. El mejor algoritmo es el de menor espera promedio; si empatan se mira el retorno, luego la respuesta y luego los cambios de contexto.
 
@@ -70,9 +70,9 @@ simulador-planificacion-equipo6/
 - **Windows** (*x64 Native Tools Command Prompt for VS 2026*): ejecutar `build`. Los ejecutables quedan en `bin\`.
 - **macOS:** `cmake -S . -B build && cmake --build build && (cd build && ctest)` (corre las cuatro pruebas)
 
-**Verificación hecha:** el código compila sin advertencias en modo estricto (`-Wall -Wextra -Wpedantic -Wconversion -Werror`) con GCC y Clang y pasa las pruebas con AddressSanitizer. En Windows, José compiló el motor y `Utils` con MSVC (`/W4 /permissive- /utf-8`): 0 advertencias (ver `docs/bitacora_pruebas.md`). Falta repetirlo con las Build Tools 2026 (MSVC 14.50) que declara el anteproyecto y con Apple Clang en macOS.
+**Verificación hecha:** el código compila sin advertencias en modo estricto (`-Wall -Wextra -Wpedantic -Wconversion -Werror`) con GCC y Clang y pasa las pruebas con AddressSanitizer. En Windows, José compiló todo el proyecto con MSVC 19.29 (`/W4 /permissive- /utf-8`): 0 advertencias, 1047 de 1047 comprobaciones y 119 de 119 en la prueba integrada (ver `docs/bitacora_pruebas.md`). En macOS, CMake configura con Apple Clang 21. Falta repetir la compilación con las Build Tools 2026 (MSVC 14.50) en el equipo de la demostración y correr las pruebas con Apple Clang.
 
-**Paquete de entrega:** en la misma consola, `empaquetar` compila todo, corre las cuatro pruebas (si alguna falla, no empaqueta) y arma `dist\SimuladorPlanificacion_Equipo6.zip` con `simulador.exe`, `data\`, el manual y las diapositivas en PDF y un `LEEME.txt`. Necesita `main.cpp`.
+**Paquete de entrega:** en la misma consola, `empaquetar` compila todo, corre las cuatro pruebas (si alguna falla, no empaqueta) y arma `dist\SimuladorPlanificacion_Equipo6.zip` con `simulador.exe`, `data\`, el manual y las diapositivas en PDF y un `LEEME.txt`. Necesita `main.cpp`. Los PDF se regeneran con `python tools/generar_manual_pdf.py` y `python tools/generar_presentacion_pdf.py` (usan Microsoft Edge).
 
 **Archivos nuevos:** `build.bat` compila solo todos los `.cpp` de `Core\`, `Core\algorithms\` y `Utils\`. En CMake hay que quitar el `#` de la línea del archivo en `CMakeLists.txt`. El ejecutable final `simulador` se crea solo, en CMake y en `build.bat`, en cuanto exista `main.cpp` en la raíz; toma todos los `.cpp` de `UI/`.
 
@@ -175,6 +175,6 @@ Con `ScheduleResult` se calculan las 6 métricas del enunciado:
 
 ## 6. Referencias
 
-- Tanenbaum, A. S. y Bos, H. (2023). *Modern operating systems* (5.ª ed.). Pearson. §2.1.5 (estados de un proceso, p. 92) y §2.5.2 (FCFS y SJF, pp. 160-161).
+- Tanenbaum, A. S. y Bos, H. (2015). *Modern operating systems* (4.ª ed.). Pearson. §2.1.5 (estados de un proceso) y §2.4 (planificación: FCFS y SJF en §2.4.2, Round Robin y Prioridades en §2.4.3).
 - Silberschatz, A., Galvin, P. B. y Gagne, G. (2018). *Operating system concepts* (10.ª ed.). Wiley. Cap. 5.
 - Lara Jr., G. (2026). *Enunciado del proyecto: Simulador de algoritmos de planificación de CPU con análisis de rendimiento*. UCAB.

@@ -9,7 +9,7 @@
 //    SRTF (Shortest Remaining Time First), versión apropiativa de SJF
 //    (algoritmo adicional opcional, FAQ 1 y nivel "Excelente" de la rúbrica).
 //
-//    Teoría (Tanenbaum y Bos, 2023, §2.5.2; Silberschatz et al., 2018, §5.3.2):
+//    Teoría (Tanenbaum y Bos, 2015, §2.4.2; Silberschatz et al., 2018, §5.3.2):
 //      - En cada decisión se elige el proceso listo cuyo tiempo de CPU
 //        RESTANTE sea el menor.
 //      - Si llega un proceso cuya ráfaga inicial es estrictamente menor que el

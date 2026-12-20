@@ -11,7 +11,7 @@
 //      - apropiativa: si llega un proceso con prioridad MÁS ALTA que el que
 //        está en ejecución, este se desaloja y vuelve a la cola de listos.
 //
-//    Teoría (Tanenbaum y Bos, 2023, §2.5.3; Silberschatz et al., 2018, §5.3.4):
+//    Teoría (Tanenbaum y Bos, 2015, §2.4.3; Silberschatz et al., 2018, §5.3.4):
 //      - Cada proceso tiene una prioridad; se ejecuta el listo de mayor
 //        prioridad.
 //      - Problema: inanición de los procesos de baja prioridad. Solución

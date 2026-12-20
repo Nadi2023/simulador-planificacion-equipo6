@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presentación - Simulador de Planificación de CPU - Equipo 6</title>
+<!--
+  Fuente de las diapositivas (docs/presentacion_equipo6.pdf).
+  Contenido: docs/borrador_presentacion.md (Samuel Parra), con las cifras
+  comprobadas con bin/simulador.exe el 19-20/12/2026.
+  Para regenerar el PDF: python tools/generar_presentacion_pdf.py
+-->
+<style>
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  :root { --azul: #0b3d66; --azul2: #12507f; --tinta: #1d1d1f; --gris: #5b6670; --linea: #c9d4de;
+          --fondo: #f6f8fa; --acento: #e0a526; --verde: #1f7a4d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--tinta); }
+  .s { width: 338.67mm; height: 190.5mm; padding: 13mm 17mm 11mm; position: relative; overflow: hidden;
+       break-after: page; display: flex; flex-direction: column; }
+  .s:last-child { break-after: auto; }
+  .s::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6mm; background: var(--azul); }
+  .num { position: absolute; right: 12mm; bottom: 6mm; font-size: 10pt; color: var(--gris); }
+  .pie { position: absolute; left: 17mm; bottom: 6mm; font-size: 9pt; color: var(--gris); }
+  h1 { font-size: 30pt; color: var(--azul); margin: 0 0 3mm; line-height: 1.12; }
+  h2 { font-size: 30pt; color: var(--azul); margin: 0 0 1.5mm; }
+  .sub { font-size: 16pt; color: var(--gris); margin: 0 0 6mm; }
+  .cuerpo { flex: 1; display: flex; gap: 9mm; min-height: 0; }
+  .col { flex: 1; min-width: 0; }
+  ul { margin: 0; padding-left: 6mm; }
+  li { font-size: 18pt; line-height: 1.36; margin: 0 0 3mm; }
+  li li { font-size: 15.5pt; margin: 1mm 0; }
+  b { color: var(--azul); }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.88em; background: #eef2f6;
+         padding: 0 1.2mm; border-radius: 1mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 16pt; }
+  th, td { border-bottom: 0.4mm solid var(--linea); padding: 2.4mm 3.5mm; text-align: right; }
+  th:first-child, td:first-child { text-align: left; white-space: nowrap; }
+  th { background: #e7eef5; color: var(--azul); font-size: 14.5pt; }
+  tr.gana td { background: #fff4d6; font-weight: 600; }
+  .nota { font-size: 12.5pt; color: var(--gris); margin-top: 4mm; line-height: 1.4; }
+  .caja { background: var(--fondo); border-left: 1.4mm solid var(--acento); padding: 4mm 5mm; border-radius: 1.5mm;
+          font-size: 17pt; line-height: 1.4; }
+  .caja + .caja { margin-top: 4mm; }
+  img.cap { max-width: 100%; max-height: 128mm; border-radius: 2mm; border: 0.4mm solid var(--linea); display: block; margin: 0 auto; }
+  .portada { justify-content: center; }
+  .portada h1 { font-size: 36pt; max-width: 250mm; }
+  .equipo { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 10mm; font-size: 17pt; margin-top: 8mm; }
+  .equipo span { color: var(--gris); }
+  .bloques { display: flex; align-items: stretch; gap: 4mm; margin: 2mm 0 6mm; }
+  .bloque { flex: 1; border: 0.5mm solid var(--azul2); border-radius: 2mm; padding: 3.5mm 4mm; background: #f3f7fb; }
+  .bloque h3 { margin: 0 0 1.5mm; font-size: 17pt; color: var(--azul); }
+  .bloque p { margin: 0; font-size: 14pt; line-height: 1.35; color: var(--tinta); }
+  .flecha { align-self: center; font-size: 22pt; color: var(--azul2); }
+  .linea-tiempo { display: grid; grid-template-columns: 38mm 36mm 1fr; row-gap: 4mm; font-size: 17.5pt; }
+  .linea-tiempo .t { color: var(--gris); font-variant-numeric: tabular-nums; }
+  .linea-tiempo .q { font-weight: 600; color: var(--azul); }
+  .criterio { counter-reset: c; list-style: none; padding: 0; }
+  .criterio li { counter-increment: c; padding-left: 11mm; font-size: 16.5pt; position: relative; }
+  .criterio li::before { content: counter(c); position: absolute; left: 0; top: 0.4mm; width: 7mm; height: 7mm;
+          border-radius: 50%; background: var(--azul); color: #fff; font-size: 11pt; text-align: center; line-height: 7mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s portada">
+  <p class="sub" style="margin:0 0 3mm">Sistemas Operativos · Unidad 4: Administración del Procesador</p>
+  <h1>Simulador de Algoritmos de Planificación de CPU con Análisis de Rendimiento</h1>
+  <p class="sub">Universidad Católica Andrés Bello · Facultad de Ingeniería · Escuela de Ingeniería Informática<br>Profesor: Ing. Gustavo Lara Jr. · Equipo 6</p>
+  <div class="equipo">
+    <div>Nadibeth Buiz <span>· Arquitecta de Planificación</span></div>
+    <div>Samuel Parra <span>· Estratega de Turnos</span></div>
+    <div>Paola Zambrano <span>· Analista de Rendimiento</span></div>
+    <div>Franco Luca Medina <span>· Diseñador de la Consola</span></div>
+    <div>José Oropeza <span>· Guardián de Pruebas y Archivos</span></div>
+  </div>
+  <div class="num">1</div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <h2>Objetivo y alcance</h2>
+  <p class="sub">El sistema operativo decide en cada instante qué proceso usa la CPU, y cada política da tiempos distintos.</p>
+  <div class="cuerpo">
+    <div class="col"><ul>
+      <li><b>4 algoritmos obligatorios:</b> FCFS, SJF (no apropiativo), Round Robin con quantum configurable y Prioridades con y sin desalojo.</li>
+      <li><b>1 adicional:</b> SRTF, el SJF apropiativo (bonificación).</li>
+      <li><b>6 métricas</b> a dos decimales, más los <b>cambios de contexto</b>.</li>
+    </ul></div>
+    <div class="col"><ul>
+      <li><b>En consola:</b> Gantt con tramos <code>IDLE</code>, tablas, comparación, gráficos de barras y conclusión automática.</li>
+      <li><b>Validación:</b> 3 conjuntos de prueba, un archivo con errores, hoja de Excel, <b>1047</b> comprobaciones automáticas y <b>119</b> de la prueba integrada.</li>
+    </ul></div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <h2>Entorno y decisiones de diseño</h2>
+  <p class="sub">Todo en C++17 puro, sin bibliotecas gráficas.</p>
+  <div class="cuerpo">
+    <div class="col"><ul>
+      <li><b>Plataforma de entrega:</b> Windows 11 x64.</li>
+      <li><b>Lenguaje:</b> C++17 (ISO/IEC 14882:2017) con la biblioteca estándar: <code>vector</code>, <code>queue</code>, <code>&lt;algorithm&gt;</code>, <code>&lt;random&gt;</code>.</li>
+      <li><b>Compilación:</b> VS Code + CMake con MSVC Build Tools (<code>/W4 /permissive-</code>) en Windows y Apple Clang en macOS; alternativa <code>build.bat</code>.</li>
+    </ul></div>
+    <div class="col"><ul>
+      <li><b>Consola en vez de interfaz gráfica:</b> se descartó Dear ImGui para no sumar dependencias ni configuración. Se compensó con colores ANSI, UTF-8, tablas alineadas, Gantt por bloques y barras.</li>
+      <li><code>&lt;windows.h&gt;</code> aislado con <code>#ifdef _WIN32</code>, así el mismo código compila en macOS.</li>
+    </ul></div>
+  </div>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <h2>Arquitectura modular</h2>
+  <p class="sub">Cada integrante trabajó en su módulo contra contratos fijados en las cabeceras.</p>
+  <div class="bloques">
+    <div class="bloque"><h3>Utils/</h3><p><code>file_handler</code>: lectura tolerante a errores · <code>process_generator</code>: manual y aleatorio con semilla · <code>result_exporter</code>: .txt y .csv</p></div>
+    <div class="flecha">→</div>
+    <div class="bloque"><h3>Core/</h3><p><code>process</code> y <code>scheduler</code> (motor) · <code>algorithms/</code>: FCFS, SJF, RR, Prioridades, SRTF · <code>metrics</code>: métricas y mejor algoritmo</p></div>
+    <div class="flecha">→</div>
+    <div class="bloque"><h3>UI/ + main.cpp</h3><p><code>interface</code>: Panel de Control · <code>results_display</code>: Gantt, tablas, barras y colores</p></div>
+  </div>
+  <div class="cuerpo">
+    <div class="col"><ul>
+      <li><b>Método plantilla en <code>Scheduler</code>:</b> <code>run()</code> valida la entrada, trabaja sobre una copia, llama a <code>schedule()</code> y verifica el resultado (todos terminados, Gantt continuo, ráfagas exactas).</li>
+    </ul></div>
+    <div class="col"><ul>
+      <li><b>GitHub:</b> una rama por tarea y <i>pull requests</i> revisados por otro integrante; nadie une su propio PR.</li>
+    </ul></div>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <h2>Motor, FCFS y SJF <span style="font-weight:400;color:var(--gris);font-size:16pt">· Nadibeth</span></h2>
+  <p class="sub">Un modelo de estados estricto que comparten todos los algoritmos.</p>
+  <div class="cuerpo">
+    <div class="col"><ul>
+      <li><b>Estados:</b> Nuevo → Listo → Ejecutando ⇄ Listo → Terminado. Cada cambio queda en la <b>traza</b> con su instante.</li>
+      <li><b>Herramientas comunes:</b> <code>admitArrivals</code>, <code>runProcess</code>, <code>preempt</code>, <code>idleUntilNextArrival</code>; cuenta solo los cambios de contexto.</li>
+    </ul></div>
+    <div class="col"><ul>
+      <li><b>FCFS:</b> cola FIFO; simple y sin inanición, pero sufre el efecto convoy.</li>
+      <li><b>SJF no apropiativo:</b> la menor ráfaga entre los listos; desempata por llegada y luego por orden de la lista.</li>
+      <li><b>Pruebas:</b> <code>test_core</code>, 17 pruebas y 90 de 90 comprobaciones.</li>
+    </ul></div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <h2>Round Robin, Prioridades y SRTF <span style="font-weight:400;color:var(--gris);font-size:16pt">· Samuel</span></h2>
+  <p class="sub">Las convenciones se acordaron antes de programar, porque cambian los resultados.</p>
+  <div class="cuerpo">
+    <div class="col"><ul>
+      <li><b>Round Robin:</b> cola FIFO con quantum validado (&gt; 0) y configurable.
+        <ul><li><b>Convención A:</b> si alguien llega justo cuando otro agota su quantum, entra primero el que llega.</li>
+        <li>Sin nadie más en la cola, el proceso sigue en la CPU.</li></ul></li>
+      <li><b>Prioridades</b>, con y sin desalojo: <b>número menor = prioridad más alta</b> (0 es la máxima). Un empate <b>no</b> desaloja.</li>
+    </ul></div>
+    <div class="col"><ul>
+      <li><b>SRTF (opcional):</b> siempre el menor tiempo restante; solo desaloja ante uno estrictamente menor.</li>
+      <li><b>Pruebas:</b> <code>test_turnos</code>, 32 pruebas y 351 de 351 comprobaciones, cotejadas con scripts independientes en Python.</li>
+    </ul></div>
+  </div>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <h2>Archivos, generación y métricas <span style="font-weight:400;color:var(--gris);font-size:16pt">· José y Paola</span></h2>
+  <p class="sub">Un dato mal escrito nunca cierra el programa, y cada cifra se validó contra Excel.</p>
+  <div class="cuerpo">
+    <div class="col"><ul>
+      <li><b>Lectura segura:</b> <code>ID llegada ráfaga [prioridad]</code>, comentarios con <code>#</code>. El archivo con errores informa sus <b>7 líneas</b> con el motivo y carga las 3 válidas.</li>
+      <li><b>Generación:</b> manual (agregar, editar, quitar) y aleatoria con <b>semilla</b> reproducible.</li>
+      <li><b>Exportación</b> a .txt y .csv para Excel.</li>
+      <li><code>test_utils</code>: 26 pruebas, 159 de 159 · <code>test_metrics</code>: 14 pruebas, 447 de 447.</li>
+    </ul></div>
+    <div class="col">
+      <div class="caja"><b>Criterio del mejor algoritmo</b>
+        <ol class="criterio" style="margin:3mm 0 0">
+          <li>Menor <b>espera</b> promedio (lo único que el planificador controla).</li>
+          <li>Si empatan: menor <b>retorno</b> promedio.</li>
+          <li>Luego: menor <b>respuesta</b> promedio.</li>
+          <li>Luego: menos <b>cambios de contexto</b>.</li>
+        </ol>
+        <div style="font-size:14pt;color:var(--gris)">Si empatan en todo, la conclusión informa el empate. Validación con Excel: 21 de 21 corridas.</div>
+      </div>
+    </div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <h2>Interfaz de consola <span style="font-weight:400;color:var(--gris);font-size:16pt">· Franco</span></h2>
+  <div class="cuerpo" style="margin-top:3mm">
+    <div class="col" style="flex:0.8"><ul>
+      <li><b>Panel de Control</b> con 6 opciones: procesos, ejecutar, comparar, configurar, exportar y ayuda.</li>
+      <li>Comparación de los <b>4 obligatorios</b>, de <b>8 variantes</b> o personalizada.</li>
+      <li>Teclas <b>T</b> (traza de estados), <b>G</b> (Gantt de todos) y <b>E</b> (exportar).</li>
+      <li>Lectura de cada entrada por línea: <b>nunca se cae</b> por un dato inválido ni al cerrarse la entrada.</li>
+    </ul></div>
+    <div class="col" style="flex:1.2"><img class="cap" src="../capturas/05_comparacion_graficos.png" alt="Comparación de algoritmos en la consola" style="max-height:142mm"></div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <h2>Resultados · Conjunto 1</h2>
+  <p class="sub">P1(0, 8, 3) · P2(1, 4, 1) · P3(2, 9, 4) · P4(3, 5, 2) — uso de CPU 100,00 %</p>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.5">
+      <table>
+        <tr><th>Algoritmo</th><th>Retorno</th><th>Espera</th><th>Respuesta</th><th>Cambios</th></tr>
+        <tr><td>FCFS</td><td>15,25</td><td>8,75</td><td>8,75</td><td>3</td></tr>
+        <tr><td>SJF</td><td>14,25</td><td>7,75</td><td>7,75</td><td>3</td></tr>
+        <tr><td>Round Robin q = 2</td><td>19,25</td><td>12,75</td><td>2,00</td><td>12</td></tr>
+        <tr><td>Round Robin q = 4</td><td>18,25</td><td>11,75</td><td>4,50</td><td>7</td></tr>
+        <tr><td>Round Robin q = 6</td><td>18,50</td><td>12,00</td><td>6,50</td><td>5</td></tr>
+        <tr><td>Prioridades sin desalojo</td><td>14,25</td><td>7,75</td><td>7,75</td><td>3</td></tr>
+        <tr class="gana"><td>Prioridades con desalojo</td><td>13,00</td><td>6,50</td><td>4,25</td><td>4</td></tr>
+        <tr class="gana"><td>SRTF (opcional)</td><td>13,00</td><td>6,50</td><td>4,25</td><td>4</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="caja">Prioridades con desalojo y SRTF <b>empatan en todo</b>: los dos desalojan a P1 en t = 1. La conclusión automática informa el empate.</div>
+      <div class="caja">Round Robin q = 2 da la <b>mejor respuesta</b> (2,00) a cambio de <b>12 cambios de contexto</b>.</div>
+    </div>
+  </div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <h2>Resultados · Conjunto 2</h2>
+  <p class="sub">P1(0, 10, 2) · P2(2, 3, 1) · P3(4, 6, 3) · P4(6, 1, 1) · P5(8, 4, 2) — uso de CPU 100,00 %</p>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.5">
+      <table>
+        <tr><th>Algoritmo</th><th>Retorno</th><th>Espera</th><th>Respuesta</th><th>Cambios</th></tr>
+        <tr><td>FCFS</td><td>13,20</td><td>8,40</td><td>8,40</td><td>4</td></tr>
+        <tr><td>SJF</td><td>11,40</td><td>6,60</td><td>6,60</td><td>4</td></tr>
+        <tr><td>Round Robin q = 2</td><td>13,00</td><td>8,20</td><td>1,80</td><td>12</td></tr>
+        <tr><td>Round Robin q = 4</td><td>13,80</td><td>9,00</td><td>4,40</td><td>7</td></tr>
+        <tr><td>Round Robin q = 6</td><td>12,80</td><td>8,00</td><td>6,00</td><td>5</td></tr>
+        <tr><td>Prioridades sin desalojo</td><td>11,80</td><td>7,00</td><td>7,00</td><td>4</td></tr>
+        <tr><td>Prioridades con desalojo</td><td>9,60</td><td>4,80</td><td>4,00</td><td>6</td></tr>
+        <tr class="gana"><td>SRTF (opcional)</td><td>8,80</td><td>4,00</td><td>1,00</td><td>6</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="caja"><b>SRTF</b> gana en las tres métricas de tiempo, como predice la teoría.</div>
+      <div class="caja">Entre los <b>4 obligatorios</b> gana <b>Prioridades con desalojo</b>: espera 4,80 frente a 6,60 de SJF.</div>
+      <div class="caja">En Round Robin, q = 4 es el peor: no encaja con las ráfagas.</div>
+    </div>
+  </div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <h2>Resultados · Conjunto 3 (propio del equipo)</h2>
+  <p class="sub">P1(0, 3, 2) · P2(0, 3, 1) · P3(9, 2, 3) · P4(9, 4, 1) · P5(10, 2, 2) · P6(11, 2, 0) — CPU ociosa de 6 a 9: uso 84,21 %</p>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.5">
+      <table>
+        <tr><th>Algoritmo</th><th>Retorno</th><th>Espera</th><th>Respuesta</th><th>Cambios</th></tr>
+        <tr><td>FCFS</td><td>5,33</td><td>2,67</td><td>2,67</td><td>5</td></tr>
+        <tr class="gana"><td>SJF</td><td>4,67</td><td>2,00</td><td>2,00</td><td>5</td></tr>
+        <tr><td>Round Robin q = 2</td><td>5,67</td><td>3,00</td><td>1,83</td><td>8</td></tr>
+        <tr><td>Round Robin q = 4 y q = 6</td><td>5,33</td><td>2,67</td><td>2,67</td><td>5</td></tr>
+        <tr><td>Prioridades sin desalojo</td><td>5,67</td><td>3,00</td><td>3,00</td><td>5</td></tr>
+        <tr><td>Prioridades con desalojo</td><td>5,67</td><td>3,00</td><td>2,67</td><td>6</td></tr>
+        <tr class="gana"><td>SRTF (opcional)</td><td>4,67</td><td>2,00</td><td>2,00</td><td>5</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="caja"><b>Casos difíciles:</b> CPU ociosa (<code>IDLE</code> de 6 a 9), llegadas simultáneas en t = 0 y t = 9, y P6 (prioridad 0) desalojando a P4 en t = 11.</div>
+      <div class="caja">Con q ≥ 4 Round Robin equivale a FCFS: ninguna ráfaga pasa del quantum.</div>
+    </div>
+  </div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 -->
+<section class="s">
+  <h2>Demostración en vivo · 15 minutos</h2>
+  <p class="sub">Franco maneja el teclado toda la demo; cada expositor le dicta la opción.</p>
+  <div class="linea-tiempo">
+    <div class="t">0:00 – 1:00</div><div class="q">Samuel</div><div>Presentación del equipo, problema y alcance</div>
+    <div class="t">1:00 – 3:30</div><div class="q">José</div><div>Carga: Conjunto 1, archivo con errores y lista al azar con semilla 6</div>
+    <div class="t">3:30 – 6:00</div><div class="q">Nadibeth</div><div>FCFS y SJF: Gantt, empates, CPU ociosa y traza de estados</div>
+    <div class="t">6:00 – 9:00</div><div class="q">Samuel</div><div>Round Robin (q = 2 y 4), Prioridades con y sin desalojo, SRTF</div>
+    <div class="t">9:00 – 11:30</div><div class="q">Paola</div><div>Comparación de 8 variantes con el Conjunto 2, gráficos y conclusión</div>
+    <div class="t">11:30 – 13:00</div><div class="q">Franco</div><div>Robustez: entradas inválidas, quantum 0, ID repetido, archivo inexistente</div>
+    <div class="t">13:00 – 14:00</div><div class="q">José</div><div>Conclusiones y lecciones aprendidas</div>
+    <div class="t">14:00 – 15:00</div><div class="q">—</div><div>Margen para imprevistos y preguntas</div>
+  </div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 -->
+<section class="s">
+  <h2>Conclusiones y lecciones aprendidas</h2>
+  <div class="cuerpo" style="margin-top:4mm">
+    <div class="col">
+      <h3 style="color:var(--azul);font-size:16pt;margin:0 0 3mm">Conclusiones</h3>
+      <ul>
+        <li><b>Ningún algoritmo gana siempre:</b> depende del conjunto de procesos.</li>
+        <li><b>SJF y SRTF</b> minimizan la espera, pero pueden postergar a los procesos largos.</li>
+        <li><b>Round Robin</b> da la mejor respuesta a cambio de más cambios de contexto.</li>
+        <li><b>Prioridades</b> atiende primero lo crítico, con riesgo de inanición (se resolvería con envejecimiento).</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 style="color:var(--azul);font-size:16pt;margin:0 0 3mm">Lecciones aprendidas</h3>
+      <ul>
+        <li><b>Fijar las convenciones antes de programar</b> (empates, quantum, prioridad): cambian los resultados.</li>
+        <li><b>Validar contra cálculos independientes</b> (Excel, scripts y 1047 comprobaciones) encontró un error de redondeo a tiempo.</li>
+        <li><b>Ramas y pull requests revisados</b> permitieron trabajar en paralelo sin romper lo que ya funcionaba.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="nota" style="text-align:center;font-size:15pt;color:var(--azul);margin-top:6mm">¡Gracias! ¿Preguntas?</p>
+  <div class="num">13</div>
+</section>
+
+</body>
+</html>

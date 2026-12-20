@@ -7,7 +7,7 @@
 //    FCFS (First Come, First Served): primero en llegar, primero en ser
 //    atendido. No apropiativo.
 //
-//    Teoría (Tanenbaum y Bos, 2023, §2.5.2, p. 160):
+//    Teoría (Tanenbaum y Bos, 2015, §2.4.2):
 //      - Hay una sola cola de procesos listos, ordenada por llegada.
 //      - El proceso del frente usa la CPU hasta terminar su ráfaga; nunca se
 //        le interrumpe por llevar mucho tiempo.

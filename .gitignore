@@ -17,3 +17,6 @@ CMakeSettings.json
 
 # Paquete de entrega (empaquetar.bat)
 dist/
+
+# Archivos de sistema de macOS
+.DS_Store

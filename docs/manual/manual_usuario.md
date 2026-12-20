@@ -2,12 +2,8 @@
 
 **Universidad Católica Andrés Bello · Facultad de Ingeniería · Sistemas Operativos**
 **Profesor:** Gustavo Lara Jr. · **Equipo 6:** Franco Luca Medina, José Oropeza, Nadibeth Buiz, Paola Zambrano y Samuel Parra
-**Versión:** borrador 0.3 (19/12/2026) · **Redacción:** José Oropeza (Guardián de Pruebas y Archivos) y Samuel Parra (Estratega de Turnos)
+**Versión:** 1.0 (20/12/2026) · **Redacción:** José Oropeza (Guardián de Pruebas y Archivos) y Samuel Parra (Estratega de Turnos)
 
-> **Notas del borrador (se eliminan en la versión final).**
-> - La sección 4 ya describe la interfaz real de Franco (`UI/`, en `main` desde el 19/12/2026) y se comprobó con el ejecutable.
-> - Las capturas las toma Franco (punto 25 del plan); cada lugar está marcado con ⟦CAPTURA⟧.
-> - Extensión objetivo: 6 a 8 páginas en PDF (rango «Excelente» de la rúbrica).
 
 ---
 
@@ -245,19 +241,7 @@ Archivos incluidos en la carpeta `data`:
 
 ### 6.1 Conjunto 1 con FCFS
 
-Diagrama de Gantt:
-
-```
-| P1       | P2   | P3        | P4    |
-0          8      12          21      26
-```
-
-| Proceso | Llegada | Ráfaga | Inicio | Fin | Retorno | Espera | Respuesta |
-|---|---|---|---|---|---|---|---|
-| P1 | 0 | 8 | 0 | 8 | 8 | 0 | 0 |
-| P2 | 1 | 4 | 8 | 12 | 11 | 7 | 7 |
-| P3 | 2 | 9 | 12 | 21 | 19 | 10 | 10 |
-| P4 | 3 | 5 | 21 | 26 | 23 | 18 | 18 |
+La Figura 7 muestra el resultado completo: P1 ocupa la CPU de 0 a 8, P2 de 8 a 12, P3 de 12 a 21 y P4 de 21 a 26. P4 llega en t = 3 pero espera **18** unidades detrás de los demás.
 
 Retorno promedio **15,25** · Espera promedio **8,75** · Uso de CPU **100,00 %**
 
@@ -287,28 +271,26 @@ Retorno promedio **4,67** · Espera promedio **2,00** · Uso de CPU **84,21 %** 
 
 ### 6.4 Round Robin, Prioridades y SRTF
 
-#### Round Robin con el Conjunto 1 (`q = 2`, `4` y `6`, convención A)
+#### Round Robin con el Conjunto 1 (convención A)
 
-| Quantum | Diagrama de Gantt | Retorno prom. | Espera prom. | Respuesta prom. | Cambios |
-|---|---|---|---|---|---|
-| `q = 2` | `P1[0-2] P2[2-4] P3[4-6] P1[6-8] P4[8-10] P2[10-12] P3[12-14] P1[14-16] P4[16-18] P3[18-20] P1[20-22] P4[22-23] P3[23-26]` | **19,25** | **12,75** | **2,00** | 12 |
-| `q = 4` | `P1[0-4] P2[4-8] P3[8-12] P4[12-16] P1[16-20] P3[20-24] P4[24-25] P3[25-26]` | **18,25** | **11,75** | **4,50** | 7 |
-| `q = 6` | `P1[0-6] P2[6-10] P3[10-16] P4[16-21] P1[21-23] P3[23-26]` | **18,50** | **12,00** | **6,50** | 5 |
+| Quantum | Retorno prom. | Espera prom. | Respuesta prom. | Cambios de contexto |
+|---|---|---|---|---|
+| `q = 2` | 19,25 | 12,75 | **2,00** | 12 |
+| `q = 4` | 18,25 | 11,75 | 4,50 | 7 |
+| `q = 6` | 18,50 | 12,00 | 6,50 | **5** |
 
-Un quantum pequeño (`q = 2`) reduce el **tiempo promedio de respuesta** a **2,00**, ideal para interactividad, pero genera **12 cambios de contexto**. Al crecer el quantum (`q = 4` y `q = 6`), bajan los cambios de contexto (`7` y `5`) y el comportamiento se acerca al de FCFS.
+Un quantum pequeño da la mejor **respuesta** (2,00), útil para interactividad, a cambio de **12 cambios de contexto**. Al crecer el quantum bajan los cambios (7 y 5) y el comportamiento se acerca al de FCFS. Con `q = 4` el Gantt es `P1[0-4] P2[4-8] P3[8-12] P4[12-16] P1[16-20] P3[20-24] P4[24-25] P3[25-26]`.
 
-#### Prioridades y SRTF con el Conjunto 2 (`P1..P5`, uso de CPU 100,00 %)
+#### Prioridades y SRTF con el Conjunto 2 (uso de CPU 100,00 %)
 
-| Algoritmo | Diagrama de Gantt | Retorno prom. | Espera prom. | Respuesta prom. | Cambios |
-|---|---|---|---|---|---|
-| Prioridad (no aprop.) | `P1[0-10] P2[10-13] P4[13-14] P5[14-18] P3[18-24]` | **11,80** | **7,00** | **7,00** | 4 |
-| Prioridad (aprop.) | `P1[0-2] P2[2-5] P1[5-6] P4[6-7] P1[7-14] P5[14-18] P3[18-24]` | **9,60** | **4,80** | **4,00** | 6 |
-| SRTF *(opcional)* | `P1[0-2] P2[2-5] P3[5-6] P4[6-7] P3[7-12] P5[12-16] P1[16-24]` | **8,80** | **4,00** | **1,00** | 6 |
+| Algoritmo | Retorno prom. | Espera prom. | Respuesta prom. | Cambios de contexto |
+|---|---|---|---|---|
+| Prioridades sin desalojo | 11,80 | 7,00 | 7,00 | 4 |
+| Prioridades con desalojo | 9,60 | 4,80 | 4,00 | 6 |
+| SRTF *(opcional)* | **8,80** | **4,00** | **1,00** | 6 |
 
-- En **Prioridad apropiativa**, `P2` (prioridad 1) desaloja a `P1` (prioridad 2) en t = 2 y `P4` (prioridad 1) vuelve a desalojarlo en t = 6; en t = 8 llega `P5` con la misma prioridad 2 que `P1`, así que `P1` no es desalojado.
-- **SRTF** logra los menores promedios de retorno (**8,80**), espera (**4,00**) y respuesta (**1,00**) del conjunto, confirmando su optimalidad teórica.
-
-*(El detalle por proceso de los Conjuntos 1, 2 y 3 se encuentra en `docs/round_robin_esperado.md` y `docs/prioridades_esperado.md`, listo para cotejar 100 % con la hoja de Excel de Paola.)*
+- **Con desalojo**, P2 (prioridad 1) desaloja a P1 (prioridad 2) en t = 2 y P4 (prioridad 1) vuelve a desalojarlo en t = 6. En t = 8 llega P5 con la misma prioridad que P1, así que P1 **no** es desalojado: un empate nunca desaloja. Gantt: `P1[0-2] P2[2-5] P1[5-6] P4[6-7] P1[7-14] P5[14-18] P3[18-24]`.
+- **SRTF** logra los menores promedios de los tres, como predice la teoría.
 
 ---
 
@@ -317,16 +299,13 @@ Un quantum pequeño (`q = 2`) reduce el **tiempo promedio de respuesta** a **2,0
 | Problema | Causa probable | Solución |
 |---|---|---|
 | `build` dice «[ERROR] No se encontro el compilador cl.exe». | Se abrió la consola normal de Windows. | Abrir **x64 Native Tools Command Prompt for VS** desde el menú Inicio y repetir. |
-| `"vswhere.exe" no se reconoce…` al abrir la consola de las Build Tools. | Aviso del instalador de Visual Studio. | Se puede ignorar si después aparece «Environment initialized for: 'x64'». |
 | CMake Tools no muestra ningún kit de Visual Studio. | Las Build Tools se instalaron sin la carga de trabajo de C++. | Abrir el *Visual Studio Installer*, pulsar **Modificar** y marcar **Desarrollo para el escritorio con C++**. |
 | Las tildes o los recuadros se ven como símbolos raros. | La consola no está en UTF-8 (consolas antiguas). | El programa activa UTF-8 al iniciar; si aun así se ven mal, usar **Terminal de Windows** (Windows 11 la trae por defecto). |
 | «No se pudo abrir el archivo…» | La ruta está mal escrita o es relativa a otra carpeta. | Escribir la ruta completa (`C:\Simulador\data\conjunto1.txt`) o ejecutar el programa desde su propia carpeta. |
-| «Línea N: …» al cargar un archivo. | Esa línea tiene un dato inválido. | Leer el motivo, corregir la línea con el Bloc de notas y volver a cargar. Las demás líneas sí se cargaron. |
-| «El ID … ya apareció en una línea anterior». | Dos procesos con el mismo ID. | Cambiar uno de los ID. Se conserva el primero. |
-| «… debe ser un número entero, sin decimales». | Se escribió `2.5` o `2,5`. | Los tiempos son unidades enteras: usar `2` o `3`. |
+| «Línea N: …» al cargar un archivo. | Esa línea tiene un dato inválido: letras, decimales (`2.5`), una ráfaga de 0 o un ID repetido. | Leer el motivo, corregir la línea con el Bloc de notas y volver a cargar. Si se aceptó cargar, las líneas válidas ya están en la lista. |
 | Aparecen códigos como `[32m` o `[0m` en el texto. | La consola no interpreta colores (consolas antiguas). | Menú principal → `4` Configurar parámetros → `3` para desactivar los colores. |
 | Se rechaza el quantum. | Es 0, negativo o tiene letras. | Escribir un entero mayor que 0. |
-| «No hay procesos para simular». | La lista está vacía. | Cargar un archivo, crear procesos a mano o generarlos al azar. |
+| «Primero cargue o cree procesos (opción 1)». | La lista está vacía. | Cargar un archivo, crear procesos a mano o generarlos al azar. |
 | Windows bloquea el ejecutable («Windows protegió su PC»). | El programa no está firmado digitalmente. | **Más información → Ejecutar de todas formas**. |
 | El antivirus borra el `.exe` recién compilado. | Falso positivo con ejecutables nuevos. | Restaurarlo desde la cuarentena y agregar la carpeta `bin\` a las exclusiones. |
 
@@ -334,6 +313,6 @@ Un quantum pequeño (`q = 2`) reduce el **tiempo promedio de respuesta** a **2,0
 
 ## 8. Referencias
 
-- Tanenbaum, A. S. y Bos, H. (2023). *Modern operating systems* (5.ª ed.). Pearson. ⟦PENDIENTE: unificar edición con el anteproyecto, que cita la 4.ª (punto 25 del plan)⟧
+- Tanenbaum, A. S. y Bos, H. (2015). *Modern operating systems* (4.ª ed.). Pearson. Cap. 2, §2.4 (planificación).
 - Silberschatz, A., Galvin, P. B. y Gagne, G. (2018). *Operating system concepts* (10.ª ed.). Wiley.
 - Lara Jr., G. (2026). *Enunciado del proyecto: Simulador de algoritmos de planificación de CPU con análisis de rendimiento*. UCAB.
