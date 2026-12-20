@@ -1,6 +1,6 @@
 // Archivo: UI/results_display.cpp
 // Proyecto: Simulador de Planificación de CPU (Equipo 6 - SO UCAB)
-// Autor: Franco Luca Medina
+// Autor: Franco Luca
 // Implementación de tablas, diagrama de Gantt, barras comparativas y colores.
 
 #include "UI/results_display.h"
@@ -346,8 +346,9 @@ void showProcessList(const std::vector<Process>& processes,
                        kDim);
 }
 
-// Dibuja el diagrama de Gantt por filas (máx. 82 columnas) para que no se
-// rompa en terminales chicas si hay muchos tramos (ej. Round Robin q=2).
+// Dibuja el diagrama de Gantt por filas (máx. 82 columnas) y acota la salida
+// a los primeros kMaxGanttSlices tramos para evitar saturar la consola en
+// simulaciones masivas (ej. 100 procesos con ráfagas grandes en Round Robin).
 void showGanttChart(const ScheduleResult& result) {
     printSectionTitle("Diagrama de Gantt — " + result.algorithm);
 
@@ -355,6 +356,11 @@ void showGanttChart(const ScheduleResult& result) {
         printWarning("No hay tramos para mostrar en el diagrama de Gantt.");
         return;
     }
+
+    constexpr std::size_t kMaxGanttSlices = 40;
+    const std::size_t totalSlices = result.gantt.size();
+    const std::size_t shownCount = std::min(totalSlices, kMaxGanttSlices);
+    const std::size_t hiddenCount = totalSlices - shownCount;
 
     const auto& palette = processPalette();
     std::map<std::string, const char*> colorMap;
@@ -367,8 +373,9 @@ void showGanttChart(const ScheduleResult& result) {
     // Ancho de cada bloque: lo que necesite el nombre o el número del eje, o
     // 2 columnas por unidad de tiempo (tope 16), con un mínimo de 4.
     std::vector<std::size_t> boxWidths;
-    boxWidths.reserve(result.gantt.size());
-    for (const auto& slice : result.gantt) {
+    boxWidths.reserve(shownCount);
+    for (std::size_t i = 0; i < shownCount; ++i) {
+        const auto& slice = result.gantt[i];
         const std::string label = slice.isIdle() ? "IDLE" : slice.processId;
         const std::size_t minForLabel = visualWidth(label) + 2;
         const std::size_t minForTime = std::to_string(slice.end).size() + 2;
@@ -381,11 +388,11 @@ void showGanttChart(const ScheduleResult& result) {
     // con borde superior, nombres, borde inferior y eje de tiempos.
     constexpr std::size_t kMaxRowWidth = 82;
     std::size_t idx = 0;
-    while (idx < result.gantt.size()) {
+    while (idx < shownCount) {
         const std::size_t startIdx = idx;
         std::size_t rowWidth = 1;
 
-        while (idx < result.gantt.size()) {
+        while (idx < shownCount) {
             const std::size_t needed = boxWidths[idx] + 1;
             if (idx > startIdx && rowWidth + needed > kMaxRowWidth) {
                 break;
@@ -442,7 +449,7 @@ void showGanttChart(const ScheduleResult& result) {
     }
 
     std::cout << style("  Secuencia: ", kDim);
-    for (std::size_t i = 0; i < result.gantt.size(); ++i) {
+    for (std::size_t i = 0; i < shownCount; ++i) {
         const auto& s = result.gantt[i];
         const std::string token =
             s.processId + "[" + std::to_string(s.start) + "-" + std::to_string(s.end) + "]";
@@ -452,11 +459,21 @@ void showGanttChart(const ScheduleResult& result) {
             const auto it = colorMap.find(s.processId);
             std::cout << style(token, (it != colorMap.end()) ? it->second : kBrightCyan);
         }
-        if (i + 1 < result.gantt.size()) {
+        if (i + 1 < shownCount) {
             std::cout << style(" -> ", kDim);
         }
     }
+    if (hiddenCount > 0) {
+        std::cout << style(" -> …", kDim);
+    }
     std::cout << "\n";
+
+    if (hiddenCount > 0) {
+        const std::string noun = (hiddenCount == 1) ? " tramo más " : " tramos más ";
+        std::cout << style("  … y " + std::to_string(hiddenCount) + noun +
+                               "(exporte para ver todo).\n",
+                           kBrightYellow);
+    }
 }
 
 void showProcessMetricsTable(const SystemMetrics& metrics) {
