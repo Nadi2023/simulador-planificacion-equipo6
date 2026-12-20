@@ -65,7 +65,13 @@ def main():
         salida = os.path.join(CARPETA, f"_parte{n:02d}.mp4")
         if audios:
             d_audio = duracion(audios[0])
-            trozos = sincronia.get(str(n))
+            conf = sincronia.get(str(n))
+            if isinstance(conf, dict):
+                trozos = conf.get("trozos")
+                if conf.get("duracion"):
+                    d_clip = min(d_clip, float(conf["duracion"]))
+            else:
+                trozos = conf
             base = "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
             if trozos:
                 # Cada trozo del audio empieza en el segundo del clip en que la
