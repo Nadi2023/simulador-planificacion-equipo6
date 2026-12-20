@@ -6,7 +6,7 @@
 //  Descripción :
 //    SJF (Shortest Job First) no apropiativo: el trabajo más corto primero.
 //
-//    Teoría (Tanenbaum y Bos, 2023, §2.5.2, pp. 160-161):
+//    Teoría (Tanenbaum y Bos, 2015, §2.4.2):
 //      - Cuando la CPU queda libre, se elige, entre los procesos que ya
 //        llegaron, el de menor tiempo de ejecución (ráfaga).
 //      - El proceso elegido conserva la CPU hasta terminar.

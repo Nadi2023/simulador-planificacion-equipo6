@@ -8,7 +8,7 @@
 //  Descripción :
 //    Round Robin (turno rotatorio). Apropiativo.
 //
-//    Teoría (Tanenbaum y Bos, 2023, §2.5.3; Silberschatz et al., 2018, cap. 5):
+//    Teoría (Tanenbaum y Bos, 2015, §2.4.3; Silberschatz et al., 2018, cap. 5):
 //      - Hay una cola de listos FIFO (circular).
 //      - A cada proceso se le asigna un intervalo de tiempo fijo, el quantum.
 //      - Si el proceso termina antes de agotar el quantum, libera la CPU.

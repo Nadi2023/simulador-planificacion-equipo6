@@ -20,15 +20,21 @@ Registro de cada corrida de pruebas y de cada fallo encontrado. Un fallo se anot
 | 19/12/2026 | Ídem, con la interfaz de Franco (PR #14) | Compilación completa con `main.cpp` y `UI/` y las 4 pruebas | 0 advertencias; se genera `bin\simulador.exe`; **1047 de 1047** | José |
 | 19/12/2026 | Ídem | Prueba integrada del ejecutable (`tools/prueba_integrada.py`): 3 conjuntos con 8 variantes exportadas a CSV y cotejadas con `docs/*_esperado.csv`, archivo con errores, entradas inválidas, traza, exportación, procesos a mano, semilla y fin de entrada | **119 de 119** correctas | José |
 | 19/12/2026 | Ídem | Casos 4 a 9 del plan de la Fase 4 a mano (sección 3) | Todos correctos; ver fallo 2 | José |
+| 20/12/2026 | Windows 11 x64 · MSVC 19.29 · `build.bat` desde cero, con la rama de Franco unida (fallo 2) | Compilación completa y las 4 pruebas | 0 advertencias; **1047 de 1047** | José |
+| 20/12/2026 | Ídem | Prueba integrada (`tools/prueba_integrada.py`) | **119 de 119** | José |
+| 20/12/2026 | Ídem | Reproducción del fallo 2 (100 procesos, ráfagas de hasta 10 000, semilla 7, menú 3 → 2 → G) | La salida baja de 280 373 a **721 líneas**; cada Gantt muestra 40 tramos y el aviso «… y N tramos más» | José |
+| 20/12/2026 | Ídem · `empaquetar.bat` | Paquete de entrega con el manual (8 páginas) y las diapositivas (13) | Pruebas correctas; `dist\SimuladorPlanificacion_Equipo6.zip` con `simulador.exe`, `data\`, manual, diapositivas y `LEEME.txt` | José |
+| 20/12/2026 | Ídem | Caso 10 en la PC de José: `.zip` descomprimido en una carpeta nueva y `simulador.exe` ejecutado desde ahí | Abre, carga el Conjunto 1, FCFS da 15,25 / 8,75 y la comparación de 8 variantes informa el empate esperado | José |
+| 20/12/2026 | macOS (Apple Silicon) · Apple Clang 21.0.0 · VS Code con CMake Tools | Configuración del proyecto con CMake (captura `docs/capturas/06_vscode_kit.png`) | CMake configura sin errores con el kit Clang | Franco |
 
-Pendiente: repetir con MSVC de VS 2026 Build Tools (plataforma de entrega) y con Apple Clang en macOS.
+**Pendiente con otros compiladores:** en la PC de José solo están las Build Tools de VS 2019 (MSVC 19.29) y no hay Clang. Falta (1) compilar y correr las 4 pruebas con las **Build Tools de VS 2026** (MSVC 14.50, la versión del anteproyecto) en el equipo de la demostración, y (2) compilar con F7 y correr las pruebas con **Apple Clang** en la Mac de Franco. El código es C++17 estándar y ya compila sin advertencias con MSVC, GCC y Clang en modo estricto (README), así que no se esperan cambios.
 
 ## 2. Fallos encontrados
 
 | # | Fecha | Módulo | Descripción y cómo reproducirlo | Gravedad | Estado | Corrección |
 |---|---|---|---|---|---|---|
 | 1 | 19/12/2026 | `Core/metrics.cpp` (`formatDecimal`, `toHundredths`) | Algunos promedios k/n que terminan en 5 en la tercera cifra se redondeaban hacia abajo: 23/40 = 0,575 se mostraba «0,57» (Excel: 0,58). Pasa con listas de 40 u 80 procesos (574 casos con n ≤ 100); no con los conjuntos 1-3. Se reproduce con `formatDecimal(23.0 / 40.0)`. | Media | Corregido | Margen relativo de 1e-12 antes de `llround()`; prueba nueva en `test_metrics.cpp` que barre todos los k/n con n ≤ 100 (ver `docs/revision_comentarios.md`). |
-| 2 | 19/12/2026 | `UI/results_display.cpp` (`showGanttChart`) | Con los valores extremos que permite el generador (100 procesos, ráfagas de hasta 10 000), la tecla **G** de la comparación imprime el Gantt completo de los 8 algoritmos: unas 280 000 líneas (138 000 solo con Round Robin q = 2). No se cae y tarda 1,2 s, pero en una consola real el desplazamiento dura minutos. Se reproduce: menú 1 → 9 con cantidad 100, ráfaga 1 a 10 000, semilla 7; menú 3 → 2 → G. Con los conjuntos y con rangos normales no pasa. | Baja | Abierto (Franco) | Sugerido: mostrar los primeros tramos y un aviso «… y N tramos más (exporte para ver todo)». |
+| 2 | 19/12/2026 | `UI/results_display.cpp` (`showGanttChart`) | Con los valores extremos que permite el generador (100 procesos, ráfagas de hasta 10 000), la tecla **G** de la comparación imprime el Gantt completo de los 8 algoritmos: unas 280 000 líneas (138 000 solo con Round Robin q = 2). No se cae y tarda 1,2 s, pero en una consola real el desplazamiento dura minutos. Se reproduce: menú 1 → 9 con cantidad 100, ráfaga 1 a 10 000, semilla 7; menú 3 → 2 → G. Con los conjuntos y con rangos normales no pasa. | Baja | Corregido (Franco, 20/12/2026) | `showGanttChart` muestra como máximo 40 tramos (`kMaxGanttSlices`) y luego «… y N tramos más (se omiten para no saturar la consola)». José cambió el texto del aviso, que decía «exporte para ver todo», porque la exportación guarda las métricas, no el Gantt. Verificado: 721 líneas. |
 
 Gravedad: **Alta** (cierra el programa o da resultados incorrectos), **Media** (mensaje confuso o dato mal validado), **Baja** (presentación).
 
@@ -48,6 +54,6 @@ Gravedad: **Alta** (cierra el programa o da resultados incorrectos), **Media** (
 | 5 | Quantum 0, negativo, con letras o enorme | Se rechaza y se vuelve a pedir | ✅ 0, -3, `abc`, `99999999999` y `2.5` rechazados |
 | 6 | Opción de menú con letras, vacía o fuera de rango | Se rechaza y se vuelve a pedir | ✅ «Entrada inválida…» o «Fuera de rango…» |
 | 7 | Crear a mano un proceso con ID repetido, ráfaga 0 o llegada negativa | Mensaje de error, la lista no cambia | ✅ Llegada y ráfaga se piden de nuevo; ID repetido: «Ya existe un proceso con el ID…» |
-| 8 | Generar 100 procesos aleatorios y simular | Termina, la tabla y el Gantt siguen siendo legibles | ⚠️ Con rangos normales, sí. Con ráfagas de hasta 10 000, el Gantt de **G** es demasiado largo (fallo 2) |
+| 8 | Generar 100 procesos aleatorios y simular | Termina, la tabla y el Gantt siguen siendo legibles | ✅ Con rangos normales, sí. Con ráfagas de hasta 10 000, cada Gantt se corta en 40 tramos con aviso (fallo 2, corregido el 20/12) |
 | 9 | Simular sin procesos cargados | Mensaje claro, sin cerrarse | ✅ «Primero cargue o cree procesos (opción 1)» |
-| 10 | Ejecutar el paquete final en el equipo de la demostración | Abre, carga los conjuntos y muestra colores y tildes correctamente | ⟦PENDIENTE: en el ensayo⟧ |
+| 10 | Ejecutar el paquete final en el equipo de la demostración | Abre, carga los conjuntos y muestra colores y tildes correctamente | ✅ En la PC de José (20/12, ver corridas). Falta repetirlo en el equipo de la demostración durante el ensayo: abrir con doble clic y revisar colores y tildes |

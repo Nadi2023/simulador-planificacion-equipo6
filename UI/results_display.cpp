@@ -470,8 +470,10 @@ void showGanttChart(const ScheduleResult& result) {
 
     if (hiddenCount > 0) {
         const std::string noun = (hiddenCount == 1) ? " tramo más " : " tramos más ";
+        // La exportación guarda las métricas, no el Gantt: por eso el aviso no
+        // remite a ella, solo dice cuántos tramos se omitieron.
         std::cout << style("  … y " + std::to_string(hiddenCount) + noun +
-                               "(exporte para ver todo).\n",
+                               "(se omiten para no saturar la consola).\n",
                            kBrightYellow);
     }
 }

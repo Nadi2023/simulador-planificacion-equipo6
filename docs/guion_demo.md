@@ -100,9 +100,9 @@ Cerrar con: «colores, tildes y Gantt en la consola de Windows, sin bibliotecas 
   - Ningún algoritmo gana siempre: depende del conjunto de procesos.
   - SJF y Prioridades con desalojo bajan la espera, pero pueden postergar a los procesos largos o de baja prioridad.
   - Round Robin reparte mejor la CPU (mejor respuesta), a cambio de más cambios de contexto.
-- **Lecciones aprendidas** ⟦PENDIENTE: acordar 3 en el ensayo⟧. Propuestas:
+- **Lecciones aprendidas** (las mismas de la diapositiva 13; si en el ensayo se cambia alguna, cambiarla también allí):
   - Fijar las convenciones (empates, quantum, prioridad) **antes** de programar: cambian los resultados.
-  - Validar contra cálculos independientes (Excel y script) encontró diferencias a tiempo.
+  - Validar contra cálculos independientes (Excel, scripts y 1047 comprobaciones) encontró un error de redondeo a tiempo.
   - Trabajar con ramas y pull requests revisados evitó romper lo que ya funcionaba.
 - Agradecer e invitar a preguntas.
 
