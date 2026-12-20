@@ -4,8 +4,6 @@
 #  VS Code + CMake Tools (Windows y macOS): abrir esta carpeta, elegir el kit
 #  (MSVC Build Tools x64 en Windows, Apple Clang en macOS) y compilar con F7.
 #
-#  Cada integrante agrega sus .cpp a la biblioteca planificador_core
-#  (por ejemplo Core/algorithms/round_robin.cpp o Core/metrics.cpp).
 # =============================================================================
 cmake_minimum_required(VERSION 3.20)
 project(SimuladorPlanificacion LANGUAGES CXX)
