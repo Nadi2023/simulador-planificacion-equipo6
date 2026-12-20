@@ -2,7 +2,7 @@
 
 **Equipo 6 · Coordina: José Oropeza** · Versión 1.0 · 20/12/2026
 
-El video muestra el simulador funcionando, grabado en la pantalla, y **cada integrante pone su voz** sobre las escenas que le tocan. No es una presentación con diapositivas: todo lo que se ve es el programa real. Duración prevista: **unos 12 minutos**.
+El video muestra el simulador funcionando, grabado en la pantalla, y **cada integrante pone su voz** sobre las escenas que le tocan. No es una presentación con diapositivas: todo lo que se ve es el programa real. Duración: **unos 13 minutos, máximo 15**. José graba la pantalla y hace el montaje.
 
 Todas las teclas y cifras de este guion se comprobaron el 20/12/2026 corriendo la secuencia completa en `simulador.exe` desde el paquete de entrega. Si se siguen las escenas **en orden y sin saltarse ninguna**, la pantalla muestra exactamente lo que dice cada texto.
 
@@ -10,26 +10,31 @@ Todas las teclas y cifras de este guion se comprobaron el 20/12/2026 corriendo l
 
 ## 1. Cómo se hace
 
-### 1.1 Reparto
+### 1.1 Reparto y tiempos
 
-| Escena | Voz | Qué se ve | Duración aprox. |
+El video dura **como máximo 15 minutos**. Cada escena tiene un tope; sumados dan **13:55**, y queda un minuto de margen para títulos y transiciones. Cada integrante tiene su guion aparte, con solo sus escenas, en [`docs/guion_video_voces/`](guion_video_voces/).
+
+| Escena | Voz | Qué se ve | Tope |
 |---|---|---|---|
-| 1 | Samuel | Presentación y menú principal | 0:45 |
-| 2 | José | Formato del archivo y carga del Conjunto 1 | 0:50 |
-| 3 | José | Archivo con errores | 0:45 |
-| 4 | José | Procesos al azar con semilla | 0:40 |
-| 5 | Nadibeth | FCFS con el Conjunto 1 | 0:50 |
-| 6 | Nadibeth | SJF con el Conjunto 1 | 0:35 |
-| 7 | Nadibeth | CPU ociosa, empates y traza de estados (Conjunto 3) | 1:00 |
-| 8 | Samuel | Round Robin con quantum 2 y 4 | 1:10 |
+| 1 | Samuel | Presentación y menú principal | 0:55 |
+| 2 | José | Formato del archivo y carga del Conjunto 1 | 0:45 |
+| 3 | José | Archivo con errores | 0:50 |
+| 4 | José | Procesos al azar con semilla | 0:45 |
+| 5 | Nadibeth | FCFS con el Conjunto 1 | 1:00 |
+| 6 | Nadibeth | SJF con el Conjunto 1 | 0:40 |
+| 7 | Nadibeth | CPU ociosa, empates y traza de estados (Conjunto 3) | 1:10 |
+| 8 | Samuel | Round Robin con quantum 2 y 4 | 1:15 |
 | 9 | Samuel | Prioridades con y sin desalojo, y SRTF (Conjunto 2) | 1:10 |
-| 10 | Paola | Comparación de las 8 variantes y conclusión automática | 1:20 |
-| 11 | Paola | Comparación de los 4 obligatorios y cómo se validó | 0:50 |
-| 12 | Franco | La interfaz no se cae: entradas inválidas | 1:00 |
-| 13 | Franco | Exportar a CSV y abrirlo en Excel | 0:35 |
-| 14 | José | Conclusiones y lecciones aprendidas | 0:50 |
+| 10 | Paola | Comparación de las 8 variantes y conclusión automática | 1:30 |
+| 11 | Paola | Comparación de los 4 obligatorios y cómo se validó | 1:00 |
+| 12 | Franco | La interfaz no se cae: entradas inválidas | 1:10 |
+| 13 | Franco | Exportar a CSV y abrirlo en Excel | 0:40 |
+| 14 | José | Conclusiones y lecciones aprendidas | 1:05 |
+| | | **Total** | **13:55** |
 
-### 1.2 Grabar la pantalla (lo hace una sola persona, sugerido: Franco)
+Leído con calma, cada texto dura unos 10 segundos menos que su tope. Ese espacio es para que la pantalla muestre el resultado antes y después de la voz.
+
+### 1.2 Grabar la pantalla (lo hace José)
 
 1. Descomprimir `SimuladorPlanificacion_Equipo6.zip` y abrir `simulador.exe` con doble clic.
 2. Agrandar la fuente de la consola (Ctrl + rueda del mouse) y maximizar la ventana, para que se lea en el video.
@@ -38,18 +43,18 @@ Todas las teclas y cifras de este guion se comprobaron el 20/12/2026 corriendo l
 5. Teclear **despacio** y esperar 2 o 3 segundos en cada resultado antes de pulsar Enter, para que la voz tenga tiempo.
 6. Entre escenas, **no cerrar el programa**: el estado (lista cargada, quantum) pasa de una escena a la siguiente. Si hay que reiniciarlo, las notas «Antes de grabar» de cada escena dicen cómo dejarlo listo.
 
-### 1.3 Grabar la voz (cada uno la suya)
+### 1.3 Grabar la voz (cada uno la suya, con su guion de `docs/guion_video_voces/`)
 
 - Con la **Grabadora de sonidos** de Windows o la app de notas de voz del celular, en un lugar callado y con el micrófono a un palmo.
 - Leer el texto de su escena con calma y naturalidad; no hace falta que sea palabra por palabra.
 - Un archivo por escena: `escena05_nadibeth.m4a`, `escena06_nadibeth.m4a`, …
 - Dejar un segundo de silencio al principio y al final.
-- Mandar los audios al grupo; quien edita los pega sobre los clips.
+- Mandarle los audios a José, que hace el montaje.
 
-### 1.4 Montaje
+### 1.4 Montaje (José)
 
 - Con **Clipchamp** (viene con Windows 11) o el editor que prefieran: poner los clips en orden y cada audio encima de su escena.
-- Si la voz dura más que el clip, congelar el último cuadro o ralentizar; si dura menos, recortar el clip.
+- Si la voz dura más que el clip, congelar el último cuadro; si dura menos, recortar el clip. Ninguna escena debe pasar de su tope.
 - Poner como texto en pantalla, al inicio de cada escena, el nombre de quien habla (por ejemplo «Nadibeth Buiz · Arquitecta de Planificación»).
 - Exportar en **1080p** y revisar que se lea el texto de la consola.
 
@@ -188,5 +193,5 @@ Notación: **`1` → `1`** quiere decir «escribir 1 y Enter, luego 1 y Enter».
 - [ ] Se escucha la voz de los cinco integrantes.
 - [ ] Se lee el texto de la consola en pantalla completa.
 - [ ] Las cifras que se dicen coinciden con las que se ven (si alguna escena se grabó fuera de orden, revisar las escenas 8 y 11: dependen del quantum).
-- [ ] Dura menos que el máximo que pida el profesor (⟦confirmar con el profesor⟧).
+- [ ] Dura **15 minutos o menos** (cada escena dentro de su tope).
 - [ ] Copia del video en el Google Drive del equipo y en la memoria USB.
