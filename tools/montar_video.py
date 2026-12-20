@@ -66,8 +66,10 @@ def main():
         if audios:
             d_audio = duracion(audios[0])
             conf = sincronia.get(str(n))
+            tempo = 1.0
             if isinstance(conf, dict):
                 trozos = conf.get("trozos")
+                tempo = float(conf.get("tempo", 1.0))
                 if conf.get("duracion"):
                     d_clip = min(d_clip, float(conf["duracion"]))
             else:
@@ -76,18 +78,23 @@ def main():
             if trozos:
                 # Cada trozo del audio empieza en el segundo del clip en que la
                 # pantalla muestra lo que dice esa frase.
-                fin = max(t + (b2 - a2) for a2, b2, t in trozos)
+                # Un 4.o valor (o "tempo" de la escena) ralentiza ese trozo:
+                # 0.9 = 10 % más lento, para llenar la escena sin recortarla.
+                trozos = [tr + [tempo] if len(tr) == 3 else tr for tr in trozos]
+                fin = max(t + (b2 - a2) / v for a2, b2, t, v in trozos)
                 d = max(d_clip, fin + 1.0)
                 k = len(trozos)
                 filtro_a = base + f",asplit={k}" + "".join(f"[s{i}]" for i in range(k)) + ";"
-                for i, (a2, b2, t) in enumerate(trozos):
-                    filtro_a += (f"[s{i}]atrim={a2}:{b2},asetpts=PTS-STARTPTS,"
+                for i, (a2, b2, t, v) in enumerate(trozos):
+                    lento = f"atempo={v}," if v != 1.0 else ""
+                    filtro_a += (f"[s{i}]atrim={a2}:{b2},asetpts=PTS-STARTPTS,{lento}"
                                  f"adelay={int(t * 1000)}:all=1[t{i}];")
                 filtro_a += "".join(f"[t{i}]" for i in range(k)) + \
                     f"amix=inputs={k}:normalize=0:duration=longest,asetpts=N/SR/TB,apad,aformat=sample_rates=48000:channel_layouts=stereo[a]"
             else:
-                d = max(d_clip, d_audio + 1.0)
-                filtro_a = base + ",adelay=500:all=1,apad,aformat=sample_rates=48000:channel_layouts=stereo[a]"
+                d = max(d_clip, d_audio / tempo + 1.0)
+                lento = f",atempo={tempo}" if tempo != 1.0 else ""
+                filtro_a = base + lento + ",adelay=500:all=1,apad,aformat=sample_rates=48000:channel_layouts=stereo[a]"
             extra = max(0.0, d - d_clip)
             filtro = f"[0:v]tpad=stop_mode=clone:stop_duration={extra:.2f}{rotulo}[v];" + filtro_a
             cmd = [FF, "-y", "-loglevel", "error", "-i", clip, "-i", audios[0]]
