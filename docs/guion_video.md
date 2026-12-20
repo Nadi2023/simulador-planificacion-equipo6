@@ -28,20 +28,21 @@ El video dura **como máximo 15 minutos**. Cada escena tiene un tope; sumados da
 | 10 | Paola | Comparación de las 8 variantes y conclusión automática | 1:30 |
 | 11 | Paola | Comparación de los 4 obligatorios y cómo se validó | 1:00 |
 | 12 | Franco | La interfaz no se cae: entradas inválidas | 1:10 |
-| 13 | Franco | Exportar a CSV y abrirlo en Excel | 0:40 |
+| 13 | Franco | Exportar los resultados a un informe .txt | 0:40 |
 | 14 | José | Conclusiones y lecciones aprendidas | 1:05 |
 | | | **Total** | **13:55** |
 
 Leído con calma, cada texto dura unos 10 segundos menos que su tope. Ese espacio es para que la pantalla muestre el resultado antes y después de la voz.
 
-### 1.2 Grabar la pantalla (lo hace José)
+### 1.2 Grabar la pantalla (hecho el 20/12/2026)
 
-1. Descomprimir `SimuladorPlanificacion_Equipo6.zip` y abrir `simulador.exe` con doble clic.
-2. Agrandar la fuente de la consola (Ctrl + rueda del mouse) y maximizar la ventana, para que se lea en el video.
-3. Grabar con **Win + Alt + R** (Xbox Game Bar, viene con Windows 11) o con OBS Studio. Game Bar graba solo la ventana activa, que es justo lo que se necesita.
-4. **Un clip por escena**, con nombre `escena01.mp4`, `escena02.mp4`, … Si una escena sale mal, se repite solo esa.
-5. Teclear **despacio** y esperar 2 o 3 segundos en cada resultado antes de pulsar Enter, para que la voz tenga tiempo.
-6. Entre escenas, **no cerrar el programa**: el estado (lista cargada, quantum) pasa de una escena a la siguiente. Si hay que reiniciarlo, las notas «Antes de grabar» de cada escena dicen cómo dejarlo listo.
+Los 14 clips ya están grabados en el simulador real, con la duración tope de cada escena, en `dist\video_escenas\escena01.mp4` … `escena14.mp4` (carpeta fuera de git). Se grabaron así:
+
+1. El `simulador.exe` del paquete de entrega, en una consola de 120 × 48 con colores, llevada a un cuadro de 1920 × 1080.
+2. Las teclas de la sección 2, enviadas por un script a velocidad de escritura humana, en orden y sin cerrar el programa, de modo que el estado (lista cargada, quantum) pasa de una escena a la siguiente.
+3. El Bloc de notas de las escenas 2 y 13 aparece ampliado y sin la barra de pestañas.
+
+Si hubiera que repetir una escena, se graba de nuevo con Win + Alt + R siguiendo la sección 2.
 
 ### 1.3 Grabar la voz (cada uno la suya, con su guion de `docs/guion_video_voces/`)
 
@@ -53,10 +54,10 @@ Leído con calma, cada texto dura unos 10 segundos menos que su tope. Ese espaci
 
 ### 1.4 Montaje (José)
 
-- Con **Clipchamp** (viene con Windows 11) o el editor que prefieran: poner los clips en orden y cada audio encima de su escena.
-- Si la voz dura más que el clip, congelar el último cuadro; si dura menos, recortar el clip. Ninguna escena debe pasar de su tope.
-- Poner como texto en pantalla, al inicio de cada escena, el nombre de quien habla (por ejemplo «Nadibeth Buiz · Arquitecta de Planificación»).
-- Exportar en **1080p** y revisar que se lea el texto de la consola.
+1. Copiar los audios en `dist\video_escenas\` con su nombre (`escena05_nadibeth.m4a`, etc.). Sirven .m4a, .mp3, .wav, .ogg, .opus (notas de voz de WhatsApp) y .aac.
+2. Ejecutar `python tools/montar_video.py` (necesita `pip install imageio-ffmpeg`). Pone cada audio sobre su escena, el nombre de quien habla los primeros 5 segundos y une todo en `dist\video_escenas\video_equipo6.mp4`.
+3. Si un audio dura más que su clip, el último cuadro se congela. Al final el script dice la duración total, que debe ser 15 minutos o menos, y qué escenas siguen sin audio.
+4. Ver el video completo antes de entregarlo.
 
 ---
 
@@ -170,14 +171,14 @@ Notación: **`1` → `1`** quiere decir «escribir 1 y Enter, luego 1 y Enter».
 **Voz:**
 > Cuidamos que ningún dato mal escrito cierre el programa. Una letra en el menú se rechaza y se vuelve a preguntar. Un quantum de cero o con letras también se rechaza, con un mensaje que explica qué se espera. Si se agrega un proceso con un identificador que ya existe, el programa lo avisa y la lista no cambia. Y si la ruta de un archivo no existe, lo dice claramente. Toda la interfaz es de consola, en C++17 puro, sin bibliotecas externas: los colores, las tablas, el Gantt y las barras se dibujan con caracteres.
 
-### Escena 13 · Franco · Exportar a Excel
+### Escena 13 · Franco · Exportar los resultados
 
 **Pantalla:**
-1. **`5`**, archivo **`resultados_conjunto2.csv`**: «Guardado en…». **Enter**.
-2. Mostrar el archivo abierto en Excel (clip aparte): una fila por algoritmo con sus métricas.
+1. **`5`**, archivo **`resultados_conjunto2.txt`**: «Guardado en…». **Enter**.
+2. El informe abierto en el Bloc de notas: título, algoritmos y la tabla de FCFS con sus métricas.
 
 **Voz:**
-> Los resultados de la última simulación o comparación se pueden exportar. Si el nombre termina en punto txt se guarda un informe legible; si termina en punto csv, se abre directamente en Excel, con una fila por algoritmo, listo para hacer gráficos o comparar con otros cálculos.
+> Los resultados de la última simulación o comparación se pueden exportar. Si el nombre termina en punto txt, como aquí, se guarda un informe para leer en el Bloc de notas, con la tabla y las métricas de cada algoritmo. Si termina en punto csv, se guarda una tabla para Excel, con una fila por cada proceso de cada algoritmo y un resumen por algoritmo.
 
 ### Escena 14 · José · Conclusiones y lecciones aprendidas
 

@@ -22,10 +22,10 @@ Para ver la escena completa, con las teclas, está el guion general: `docs/guion
 
 > Cuidamos que ningún dato mal escrito cierre el programa. Una letra en el menú se rechaza y se vuelve a preguntar. Un quantum de cero o con letras también se rechaza, con un mensaje que explica qué se espera. Si se agrega un proceso con un identificador que ya existe, el programa lo avisa y la lista no cambia. Y si la ruta de un archivo no existe, lo dice claramente. Toda la interfaz es de consola, en C++17 puro, sin bibliotecas externas: los colores, las tablas, el Gantt y las barras se dibujan con caracteres.
 
-## Escena 13 · Exportar a Excel · tope 0:40
+## Escena 13 · Exportar los resultados · tope 0:40
 
-**Lo que se ve mientras hablas:** El mensaje «Guardado en resultados_conjunto2.csv» y luego el archivo abierto en Excel.
+**Lo que se ve mientras hablas:** El mensaje «Guardado en resultados_conjunto2.txt» y luego el informe abierto en el Bloc de notas.
 
 **Tu texto:**
 
-> Los resultados de la última simulación o comparación se pueden exportar. Si el nombre termina en punto txt se guarda un informe legible; si termina en punto csv, se abre directamente en Excel, con una fila por algoritmo, listo para hacer gráficos o comparar con otros cálculos.
+> Los resultados de la última simulación o comparación se pueden exportar. Si el nombre termina en punto txt, como aquí, se guarda un informe para leer en el Bloc de notas, con la tabla y las métricas de cada algoritmo. Si termina en punto csv, se guarda una tabla para Excel, con una fila por cada proceso de cada algoritmo y un resumen por algoritmo.
