@@ -7,9 +7,13 @@ Descripción :
     Arma el video final de la demostración a partir de:
       - los clips de pantalla escena01.mp4 ... escena14.mp4, y
       - los audios de cada integrante, escenaNN_nombre.(m4a|mp3|wav|ogg|opus|aac).
-    Pone cada audio sobre su escena (medio segundo después del inicio), el
+    Pone cada audio sobre su escena (medio segundo después del inicio) con el
+    volumen igualado entre integrantes (loudnorm), el
     nombre de quien habla los primeros segundos y une todo en un solo .mp4.
-    Si un audio dura más que su clip, congela el último cuadro; si falta un
+    Si existe sincronia.json en la carpeta, corta el audio de esa escena en
+    trozos y pone cada uno en el segundo indicado, para que la frase coincida
+    con la pantalla. Si un audio dura más que su clip, congela el último
+    cuadro; si falta un
     audio, la escena va en silencio y se avisa. Al final informa la duración
     total (debe ser 15 minutos o menos).
 
@@ -17,6 +21,7 @@ Uso: python tools/montar_video.py [carpeta]      (por defecto dist/video_escenas
 Requisitos: pip install imageio-ffmpeg
 """
 import glob
+import json
 import os
 import re
 import subprocess
@@ -45,6 +50,8 @@ def duracion(ruta):
 
 def main():
     partes, faltan, total = [], [], 0.0
+    ruta_sinc = os.path.join(CARPETA, "sincronia.json")
+    sincronia = json.load(open(ruta_sinc, encoding="utf-8")) if os.path.exists(ruta_sinc) else {}
     for n in range(1, 15):
         clip = os.path.join(CARPETA, f"escena{n:02d}.mp4")
         if not os.path.exists(clip):
@@ -58,10 +65,25 @@ def main():
         salida = os.path.join(CARPETA, f"_parte{n:02d}.mp4")
         if audios:
             d_audio = duracion(audios[0])
-            d = max(d_clip, d_audio + 1.0)
+            trozos = sincronia.get(str(n))
+            base = "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
+            if trozos:
+                # Cada trozo del audio empieza en el segundo del clip en que la
+                # pantalla muestra lo que dice esa frase.
+                fin = max(t + (b2 - a2) for a2, b2, t in trozos)
+                d = max(d_clip, fin + 1.0)
+                k = len(trozos)
+                filtro_a = base + f",asplit={k}" + "".join(f"[s{i}]" for i in range(k)) + ";"
+                for i, (a2, b2, t) in enumerate(trozos):
+                    filtro_a += (f"[s{i}]atrim={a2}:{b2},asetpts=PTS-STARTPTS,"
+                                 f"adelay={int(t * 1000)}:all=1[t{i}];")
+                filtro_a += "".join(f"[t{i}]" for i in range(k)) + \
+                    f"amix=inputs={k}:normalize=0:duration=longest,asetpts=N/SR/TB,apad,aformat=sample_rates=48000:channel_layouts=stereo[a]"
+            else:
+                d = max(d_clip, d_audio + 1.0)
+                filtro_a = base + ",adelay=500:all=1,apad,aformat=sample_rates=48000:channel_layouts=stereo[a]"
             extra = max(0.0, d - d_clip)
-            filtro = (f"[0:v]tpad=stop_mode=clone:stop_duration={extra:.2f}{rotulo}[v];"
-                      "[1:a]adelay=500:all=1,apad,aformat=sample_rates=48000:channel_layouts=stereo[a]")
+            filtro = f"[0:v]tpad=stop_mode=clone:stop_duration={extra:.2f}{rotulo}[v];" + filtro_a
             cmd = [FF, "-y", "-loglevel", "error", "-i", clip, "-i", audios[0]]
         else:
             faltan.append(n)

@@ -56,8 +56,10 @@ Si hubiera que repetir una escena, se graba de nuevo con Win + Alt + R siguiendo
 
 1. Copiar los audios en `dist\video_escenas\` con su nombre (`escena05_nadibeth.m4a`, etc.). Sirven .m4a, .mp3, .wav, .ogg, .opus (notas de voz de WhatsApp) y .aac.
 2. Ejecutar `python tools/montar_video.py` (necesita `pip install imageio-ffmpeg`). Pone cada audio sobre su escena, el nombre de quien habla los primeros 5 segundos y une todo en `dist\video_escenas\video_equipo6.mp4`.
-3. Si un audio dura más que su clip, el último cuadro se congela. Al final el script dice la duración total, que debe ser 15 minutos o menos, y qué escenas siguen sin audio.
-4. Ver el video completo antes de entregarlo.
+3. **Sincronía:** si alguien habla más rápido que la pantalla (por ejemplo, nombra el quantum 4 mientras todavía se ve el 2), se anota en `dist\video_escenas\sincronia.json` en qué segundos del audio está cada frase y en qué segundo del clip debe empezar; el script corta el audio en esos trozos y los coloca ahí. Los segundos de cada frase se sacan transcribiendo el audio (Whisper) y los del clip, detectando los cambios de pantalla. Ya está hecho para las escenas 8 y 9 de Samuel.
+4. El volumen de todos los audios se iguala (loudnorm), así no importa con qué celular grabó cada uno.
+5. Si un audio dura más que su clip, el último cuadro se congela. Al final el script dice la duración total, que debe ser 15 minutos o menos, y qué escenas siguen sin audio.
+6. Ver el video completo antes de entregarlo.
 
 ---
 
